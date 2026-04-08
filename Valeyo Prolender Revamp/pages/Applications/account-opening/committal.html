@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Committal - Account Opening / Overdraft Process - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Top Header Bar -->
+        <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">New Application</h1>
+                <p class="text-sm sm:text-base text-gray-600 mt-1">Account Opening / Overdraft Process</p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-lg px-3 py-2 flex items-center gap-2 shadow-sm">
+                <img src="../../../images/status-icon.png" alt="Status Icon"  class="w-[18px] h-[18px]">
+                <span class="text-sm font-medium">
+                    <span class="text-gray-700">Status:</span>
+                    <span class="text-orange-600 ml-1">New Application</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Application Progress Indicator -->
+        <div class="mb-6 sm:mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center w-full max-w-[1200px] relative">
+                    <!-- Connecting Line -->
+                    <div class="absolute top-4 left-28 right-28 h-0.5 bg-gray-300 z-0"></div>
+                    <div class="absolute top-4 left-28 right-28 h-0.5 w-3/5 bg-[#137B6D] z-0"></div>
+                    
+                    <!-- Step 1: Application Details -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Application Details</span>
+                    </div>
+                    
+                    <!-- Step 2: Personal Information -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Personal Information</span>
+                    </div>
+                    
+                    <!-- Step 3: Approval -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Approval</span>
+                    </div>
+                    
+                    <!-- Step 4: Committal (Active) -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Committal</span>
+                    </div>
+                    
+                    <!-- Step 5: Print Application Forms -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Print Application Forms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <div class="border-b border-gray-200">
+                <!-- Step Header Bar -->
+                <div class="bg-[#137B6D] px-4 sm:px-6 py-3 rounded-t-[15px] flex items-center gap-2">
+                    <span class="text-[#137B6D] bg-white rounded-[4px] w-6 h-6 flex items-center justify-center text-sm font-bold">4</span>
+                    <h2 class="text-base sm:text-lg font-bold text-white">Committal</h2>
+                </div>
+
+                <div class="p-4 sm:p-6 sm:pb-0">
+                    <!-- Manual Update Question -->
+                    <div class="mb-6">
+                        <p class="text-sm sm:text-base font-medium text-gray-700 mb-4">Do you wish to manually update/add this information to your banking system at this time?</p>
+                        <div class="flex items-center gap-6">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="manual-update" value="yes" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                <span class="text-sm sm:text-base text-gray-700">Yes</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="manual-update" value="no" checked class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                <span class="text-sm sm:text-base text-gray-700">No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation Instruction -->
+                    <div class="mb-6">
+                        <p class="text-sm sm:text-base text-gray-700">Please confirm the information below to be printed on the forms, updated/added to ProLender, and manually added to the banking system.</p>
+                    </div>
+
+                    <!-- Personal Information Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-6">
+                        <!-- Name -->
+                        <div class="flex flex-col gap-2">
+                            <label for="name" class="text-sm sm:text-base font-medium text-gray-700">Name:</label>
+                            <input type="text" id="name" name="name" value="Jason Hill" readonly class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-gray-200 focus:outline-none text-sm sm:text-base">
+                        </div>
+
+                        <!-- CIF# -->
+                        <div class="flex flex-col gap-2">
+                            <label for="cif-number" class="text-sm sm:text-base font-medium text-gray-700">CIF#:</label>
+                            <input type="text" id="cif-number" name="cif-number" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Account Info Section Header -->
+                    <div class="px-4 sm:px-0 py-3 pb-4 flex items-center mb-4 mt-6">
+                        <h2 class="text-base sm:text-lg font-bold text-[#137B6D]">Account info</h2>
+                        <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                    </div>
+
+                    <!-- Account 1 Details -->
+                    <div class="mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6">
+                            <!-- Account Type -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">Account 1</label>
+                                <input type="text" value="Chequing w/ OD" readonly class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-gray-200 focus:outline-none text-sm sm:text-base">
+                            </div>
+
+                            <!-- O/D Limit Accepted -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">O/D Limit Accepted</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#137B6D] text-sm font-medium">$</span>
+                                    <input type="text" value="950.00" readonly class="w-full border border-gray-300 rounded h-[38px] pl-6 pr-3 text-gray-700 bg-gray-200 focus:outline-none text-sm sm:text-base">
+                                </div>
+                            </div>
+
+                            <!-- Account # -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">Account #</label>
+                                <input type="text" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+
+                            <!-- LOC # -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">LOC #</label>
+                                <input type="text" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account 2 Details -->
+                    <div class="mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6">
+                            <!-- Account Type -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">Account 2</label>
+                                <input type="text" value="Chequing w/ OD" readonly class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-gray-200 focus:outline-none text-sm sm:text-base">
+                            </div>
+
+                            <!-- w/ OD -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">w/ OD</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#137B6D] text-sm font-medium">$</span>
+                                    <input type="text" value="0.00" readonly class="w-full border border-gray-300 rounded h-[38px] pl-6 pr-3 text-gray-700 bg-gray-200 focus:outline-none text-sm sm:text-base">
+                                </div>
+                            </div>
+
+                            <!-- Account # -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">Account #</label>
+                                <input type="text" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+
+                            <!-- LOC # -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm sm:text-base font-medium text-gray-700">LOC #</label>
+                                <input type="text" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Navigation Buttons -->
+            <div class="sm:m-5 flex justify-end items-end gap-2">
+                <a href="account-opening.html" class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 min-w-[100px] flex items-center gap-2 justify-center">
+                    Cancel
+                </a>
+                <a href="approval.html" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back
+                </a>
+                
+                <a href="forms-selection.html" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                    Next
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                 <img src="../../../images/Prolender-logo-grey-green.png"  alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>By Current Lender - Account Opening / Overdraft - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Title Section -->
+        <div class="mb-4 sm:mb-6">
+            <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">By Current Lender</h1>
+        </div>
+
+        <!-- Search Results Section -->
+        <section aria-label="Current lender results" class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <h2 class="text-base sm:text-[18px] font-bold text-gray-800 p-4 sm:p-6 pb-3 sm:pb-4 border-b border-gray-200">
+                By Current Lender
+            </h2>
+            
+            <!-- Table -->
+            <div class="overflow-x-auto" role="region" aria-label="By Current Lender results table">
+                <table class="w-full min-w-[900px]" role="table" aria-label="By Current Lender results">
+                    <caption class="sr-only">Table displaying current lender results with officer, ownership, product type, member name, CIF number, and status</caption>
+                    <thead>
+                        <tr class="border-b border-gray-200 bg-[#137b6d]">
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Officer</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Ownership</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Product Type</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Member Name</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">CIF Number</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lenderTableBody">
+                        <!-- Table rows will be dynamically generated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Message and Pagination -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 sm:p-6 pt-4 border-t border-gray-200">
+                <!-- Message -->
+                <div class="text-sm text-gray-600" id="searchMessage" role="status" aria-live="polite">
+                    <!-- Search message will be displayed here -->
+                </div>
+                
+                <!-- Per Page and Pagination -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <!-- Per Page Dropdown -->
+                    <div class="flex items-center gap-2">
+                        <label for="perPageSelect" class="text-sm text-gray-700 font-medium">
+                            Records per page:
+                        </label>
+                        <select 
+                            id="perPageSelect"
+                            name="perPage"
+                            aria-label="Records per page"
+                            class="border border-gray-300 rounded px-3 py-1.5 h-[38px] text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[80px]">
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div id="paginationContainer" class="flex items-center gap-2" role="navigation" aria-label="Table pagination">
+                        <!-- Pagination buttons will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Lender Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                <img src="../../../images/Prolender-logo-grey-green.png" alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+    <script>
+        // Current Lender data (loaded by default)
+        const lenderData = [
+            {
+                officer: "Sarah Mitchell",
+                ownership: "Individual",
+                productType: "Checking Account",
+                memberName: "Robert Taylor",
+                cifNumber: "43928",
+                status: "Pending"
+            },
+            {
+                officer: "David Chen",
+                ownership: "Joint",
+                productType: "Savings Account",
+                memberName: "Jennifer Martinez",
+                cifNumber: "43929",
+                status: "Approved"
+            },
+            {
+                officer: "Emily Johnson",
+                ownership: "Individual",
+                productType: "Overdraft",
+                memberName: "William Thomas",
+                cifNumber: "43930",
+                status: "Committed"
+            },
+            {
+                officer: "Sarah Mitchell",
+                ownership: "Joint",
+                productType: "Checking Account",
+                memberName: "Patricia Jackson",
+                cifNumber: "43931",
+                status: "Pending"
+            },
+            {
+                officer: "David Chen",
+                ownership: "Individual",
+                productType: "Savings Account",
+                memberName: "Christopher White",
+                cifNumber: "43932",
+                status: "Approved"
+            },
+            {
+                officer: "Emily Johnson",
+                ownership: "Joint",
+                productType: "Overdraft",
+                memberName: "Amanda Harris",
+                cifNumber: "43933",
+                status: "Declined"
+            },
+            {
+                officer: "Sarah Mitchell",
+                ownership: "Individual",
+                productType: "Checking Account",
+                memberName: "Daniel Martin",
+                cifNumber: "43934",
+                status: "Pending"
+            },
+            {
+                officer: "David Chen",
+                ownership: "Joint",
+                productType: "Savings Account",
+                memberName: "Jessica Thompson",
+                cifNumber: "43935",
+                status: "Committed"
+            },
+            {
+                officer: "Emily Johnson",
+                ownership: "Individual",
+                productType: "Overdraft",
+                memberName: "Matthew Garcia",
+                cifNumber: "43936",
+                status: "Approved"
+            },
+            {
+                officer: "Sarah Mitchell",
+                ownership: "Joint",
+                productType: "Checking Account",
+                memberName: "Ashley Martinez",
+                cifNumber: "43937",
+                status: "Pending"
+            },
+            {
+                officer: "David Chen",
+                ownership: "Individual",
+                productType: "Savings Account",
+                memberName: "John Robinson",
+                cifNumber: "43938",
+                status: "Override"
+            },
+            {
+                officer: "Emily Johnson",
+                ownership: "Joint",
+                productType: "Overdraft",
+                memberName: "Nicole Clark",
+                cifNumber: "43939",
+                status: "Committed"
+            }
+        ];
+
+        // By Current Lender page functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const lenderTableBody = document.getElementById('lenderTableBody');
+            const searchMessage = document.getElementById('searchMessage');
+            const perPageSelect = document.getElementById('perPageSelect');
+            const paginationContainer = document.getElementById('paginationContainer');
+
+            let currentPage = 1;
+            let recordsPerPage = 10;
+            let filteredData = [...lenderData];
+
+            // Function to get status badge with appropriate color (matching index.html style)
+            function getStatusBadge(status) {
+                const statusClasses = {
+                    'Pending': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                    'Approved': 'bg-green-100 text-green-800 border-green-300',
+                    'Declined': 'bg-red-100 text-red-800 border-red-300',
+                    'Override': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                    'Committed': 'bg-blue-100 text-blue-800 border-blue-300'
+                };
+                const badgeClass = statusClasses[status] || 'bg-gray-100 text-gray-800 border-gray-300';
+                return `<span class="px-2 sm:px-3 py-1 rounded-full text-xs font-medium border ${badgeClass}" aria-label="Status: ${status}">${status}</span>`;
+            }
+
+            // Function to update pagination
+            function updatePagination(totalRecords) {
+                if (!paginationContainer) return;
+                
+                const totalPages = Math.ceil(totalRecords / recordsPerPage);
+                paginationContainer.innerHTML = '';
+
+                if (totalPages === 0) return;
+
+                // Previous button (left arrow) - only show if not on first page
+                if (currentPage > 1) {
+                    const prevBtn = document.createElement('button');
+                    prevBtn.className = 'w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                    prevBtn.setAttribute('aria-label', 'Go to previous page');
+                    prevBtn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    `;
+                    prevBtn.addEventListener('click', () => {
+                        if (currentPage > 1) {
+                            currentPage--;
+                            renderTable(filteredData);
+                        }
+                    });
+                    paginationContainer.appendChild(prevBtn);
+                }
+
+                // Page number buttons
+                let startPage = Math.max(1, currentPage - 1);
+                let endPage = Math.min(totalPages, currentPage + 1);
+
+                if (endPage - startPage < 2) {
+                    if (startPage === 1 && totalPages >= 3) {
+                        endPage = Math.min(3, totalPages);
+                    } else if (endPage === totalPages && totalPages >= 3) {
+                        startPage = Math.max(1, totalPages - 2);
+                    }
+                }
+
+                for (let i = startPage; i <= endPage; i++) {
+                    if (i === currentPage) {
+                        const activeBtn = document.createElement('button');
+                        activeBtn.className = 'w-8 h-8 rounded-full bg-[#137b6d] text-white text-sm font-medium hover:bg-[#0f5d52] transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                        activeBtn.setAttribute('aria-label', `Page ${i}`);
+                        activeBtn.setAttribute('aria-current', 'page');
+                        activeBtn.textContent = i;
+                        activeBtn.addEventListener('click', () => {
+                            currentPage = i;
+                            renderTable(filteredData);
+                        });
+                        paginationContainer.appendChild(activeBtn);
+                    } else {
+                        const inactiveBtn = document.createElement('button');
+                        inactiveBtn.className = 'text-gray-700 text-sm font-medium hover:text-[#137b6d] transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 px-1';
+                        inactiveBtn.setAttribute('aria-label', `Go to page ${i}`);
+                        inactiveBtn.textContent = i;
+                        inactiveBtn.addEventListener('click', () => {
+                            currentPage = i;
+                            renderTable(filteredData);
+                        });
+                        paginationContainer.appendChild(inactiveBtn);
+                    }
+                }
+
+                // Next button (right arrow) - only show if not on last page
+                if (currentPage < totalPages) {
+                    const nextBtn = document.createElement('button');
+                    nextBtn.className = 'w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                    nextBtn.setAttribute('aria-label', 'Go to next page');
+                    nextBtn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    `;
+                    nextBtn.addEventListener('click', () => {
+                        if (currentPage < totalPages) {
+                            currentPage++;
+                            renderTable(filteredData);
+                        }
+                    });
+                    paginationContainer.appendChild(nextBtn);
+                }
+            }
+
+            // Function to render table rows
+            function renderTable(data) {
+                if (!lenderTableBody) return;
+
+                // Clear existing rows
+                lenderTableBody.innerHTML = '';
+
+                if (data.length === 0) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.className = 'border-b border-gray-100';
+                    emptyRow.innerHTML = `
+                        <td colspan="6" class="py-8 px-4 sm:px-6 text-center text-sm text-gray-500">
+                            No current lenders found.
+                        </td>
+                    `;
+                    lenderTableBody.appendChild(emptyRow);
+                    updatePagination(0);
+                    updateSearchMessage(0);
+                    return;
+                }
+
+                // Calculate pagination
+                const startIndex = (currentPage - 1) * recordsPerPage;
+                const endIndex = startIndex + recordsPerPage;
+                const paginatedData = data.slice(startIndex, endIndex);
+
+                // Render data rows
+                paginatedData.forEach((lender, index) => {
+                    const row = document.createElement('tr');
+                    row.className = 'table-row border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors';
+                    row.setAttribute('tabindex', '0');
+                    row.setAttribute('role', 'button');
+                    row.setAttribute('data-index', index);
+                    
+                    row.innerHTML = `
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${lender.officer}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${lender.ownership}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${lender.productType}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${lender.memberName}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${lender.cifNumber}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">
+                            ${getStatusBadge(lender.status)}
+                        </td>
+                    `;
+
+                    // Add click handler - redirect to account opening page
+                    row.addEventListener('click', () => {
+                        const encodedMemberName = encodeURIComponent(lender.memberName);
+                        window.location.href = `account-opening.html?member=${encodedMemberName}`;
+                    });
+
+                    // Keyboard support
+                    row.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            row.click();
+                        }
+                    });
+
+                    lenderTableBody.appendChild(row);
+                });
+
+                // Update pagination
+                updatePagination(data.length);
+                
+                // Update search message
+                updateSearchMessage(data.length);
+            }
+
+            // Function to update search message
+            function updateSearchMessage(totalRecords) {
+                if (searchMessage) {
+                    if (totalRecords === 0) {
+                        searchMessage.textContent = 'No current lenders found.';
+                    } else {
+                        const startIndex = (currentPage - 1) * recordsPerPage + 1;
+                        const endIndex = Math.min(currentPage * recordsPerPage, totalRecords);
+                        searchMessage.textContent = `Showing ${startIndex} to ${endIndex} of ${totalRecords} current lender(s).`;
+                    }
+                }
+            }
+
+            // Per page change handler
+            if (perPageSelect) {
+                perPageSelect.addEventListener('change', function() {
+                    recordsPerPage = parseInt(this.value);
+                    currentPage = 1;
+                    renderTable(filteredData);
+                });
+            }
+
+            // Initial render with default data
+            renderTable(filteredData);
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Opening/Overdraft - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Title Section -->
+        <div class="mb-4 sm:mb-6">
+            <div class="mb-3 sm:mb-4">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">Account Opening/Overdraft</h1>
+                    <!-- <span class="px-2 sm:px-3 py-1 border border-[#137B6D] rounded-full text-xs sm:text-sm font-medium text-[#137B6D]" aria-label="Version 19">v.19</span> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- User Information -->
+        <section aria-label="User information" class="mb-4 sm:mb-6 flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-8 md:gap-14 items-start sm:items-center">
+            <div class="flex items-center gap-2 text-sm sm:text-base">
+                <span class="text-gray-700 font-bold">Officer:</span>
+                <span class="text-[#565656]" aria-label="Current loan officer">Selient Support</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm sm:text-base w-full sm:w-auto">
+                <label for="branch-select" class="text-gray-700 font-bold sr-only">Branch</label>
+                <span class="text-gray-700 font-bold" aria-hidden="true">Branch:</span>
+                <select 
+                    id="branch-select"
+                    name="branch"
+                    aria-label="Select branch"
+                    class="flex-1 sm:min-w-[260px] border border-gray-300 rounded px-3 py-1 text-[#565656] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    <option value="CRI Support">CRI Support</option>
+                    <option value="KonectRelate">KonectRelate</option>
+                    <option value="Main - CRI CUID 24940">Main - CRI CUID 24940</option>
+                </select>
+            </div>
+            <div class="flex items-center gap-2 text-sm sm:text-base">
+                <span class="text-gray-700 font-bold">Credit Union:</span>
+                <span class="text-[#565656]" aria-label="Current credit union">5555 CU CUMIS Container CU2</span>
+            </div>
+        </section>
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+                <!-- <a href="#" class="text-blue-600 hover:text-blue-800 underline focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded px-1">Use old look</a> -->
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                <!-- <span class="text-gray-700">Pro</span><span class="text-[#137B6D]">lender</span> -->
+                 <img src="../../../images/Prolender-logo-grey-green.png"  alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+</body>
+</html>
+

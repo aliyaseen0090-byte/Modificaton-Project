@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms: Please Select Forms - Account Opening / Overdraft Process - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Top Header Bar -->
+        <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">New Application</h1>
+                <p class="text-sm sm:text-base text-gray-600 mt-1">Account Opening / Overdraft Process</p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-lg px-3 py-2 flex items-center gap-2 shadow-sm">
+                <img src="../../../images/status-icon.png" alt="Status Icon"  class="w-[18px] h-[18px]">
+                <span class="text-sm font-medium">
+                    <span class="text-gray-700">Status:</span>
+                    <span class="text-orange-600 ml-1">New Application</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Application Progress Indicator -->
+        <div class="mb-6 sm:mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center w-full max-w-[1200px] relative">
+                    <!-- Connecting Line -->
+                    <div class="absolute top-4 left-28 right-28 h-0.5 bg-gray-300 z-0"></div>
+                    <div class="absolute top-4 left-28 right-28 h-0.5 w-4/5 bg-[#137B6D] z-0"></div>
+                    
+                    <!-- Step 1: Application Details -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Application Details</span>
+                    </div>
+                    
+                    <!-- Step 2: Personal Information -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Personal Information</span>
+                    </div>
+                    
+                    <!-- Step 3: Approval -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Approval</span>
+                    </div>
+                    
+                    <!-- Step 4: Committal -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Committal</span>
+                    </div>
+                    
+                    <!-- Step 5: Print Application Forms (Active) -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Print Application Forms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <div class="border-b border-gray-200">
+                <!-- Step Header Bar -->
+                <div class="bg-[#137B6D] px-4 sm:px-6 py-3 rounded-t-[15px] flex items-center gap-2">
+                    <span class="text-[#137B6D] bg-white rounded-[4px] w-6 h-6 flex items-center justify-center text-sm font-bold">5</span>
+                    <h2 class="text-base sm:text-lg font-bold text-white">Forms: Please Select Forms</h2>
+                </div>
+
+                <div class="p-4 sm:p-6 sm:pb-0">
+                    <!-- Top Section: Scenario and Print Forms For -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Scenario -->
+                        <div class="flex flex-col gap-2">
+                            <label for="scenario" class="text-sm sm:text-base font-medium text-gray-700">Scenario:</label>
+                            <select id="scenario" name="scenario" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="001-sk-batch-9" selected>001 - SK Batch 9</option>
+                                <option value="002-sk-batch-10">002 - SK Batch 10</option>
+                                <option value="003-sk-batch-11">003 - SK Batch 11</option>
+                            </select>
+                            <p class="text-sm text-gray-600 italic">Note: There is more than 1 scenario that matches the current application. Form scenario and date saved on February 2, 2026.</p>
+                        </div>
+                        <div class="flex flex-col gap-2"></div>
+
+                        <!-- Print Forms For -->
+                        <div class="flex flex-col gap-2">
+                            <label for="print-forms-for" class="text-sm sm:text-base font-medium text-gray-700">Print Forms For:</label>
+                            <select id="print-forms-for" name="print-forms-for" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="marlene-billing-primary" selected>Marlene Billing (Primary)</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- Search Bar -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mt-3">
+                        <div class="flex flex-col gap-2"><h3 class="text-base sm:text-lg font-bold text-gray-900 mt-2">Available Documents</h3></div>
+                        <div class="flex flex-col gap-2"></div>
+                        <div class="mb-6 flex flex-col sm:flex-row justify-end items-end gap-3 items-center w-[585px]">
+                            <div class="relative flex-1 w-full">
+                                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                <input type="text" id="search-form" name="search-form" placeholder="Search Form" class="w-full border border-gray-300 rounded h-[38px] pl-10 pr-3 text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+                            <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded h-[38px] text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 whitespace-nowrap">
+                                Search
+                            </button>
+                            <button type="button" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded h-[38px] text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 whitespace-nowrap">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Available Documents Section -->
+                    <div class="mb-6">
+                        
+                        
+                        <!-- Table Header -->
+                        <div class="border border-gray-300 rounded-lg overflow-hidden">
+                            <div class="bg-[#137B6D] px-4 py-3 flex items-center gap-3">
+                                <div class="flex items-center gap-3 flex-1">
+                                    <input type="checkbox" id="select-all" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                    <label for="select-all" class="text-sm sm:text-base font-semibold text-white cursor-pointer">Select All</label>
+                                </div>
+                            </div>
+
+                            <!-- Scrollable Form List -->
+                            <div id="forms-list-container" class="max-h-[240px] overflow-y-auto">
+                                <!-- Form Item 1 -->
+                                <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" id="form-106" name="forms" value="abpl-106" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                        <label for="form-106" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 106 - Credit Detail Approval</label>
+                                    </div>
+                                </div>
+
+                                 <!-- Form Item 2 (Checked) -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="form-104" name="forms" value="abpl-104" checked class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="form-104" class="text-sm sm:text-base text-gray-700  flex-1">ABPL 104 - Consumer Residential Flexible Notice of Decreased Credit Limit</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Form Item 3 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="form-110" name="forms" value="abpl-110" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="form-110" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 110 - Consumer Residential Credit Limit Decrease Request</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Form Item 4 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="form-112" name="forms" value="abpl-112" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="form-112" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 112 - Consumer Residential Guarantee Application</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Form Item 5 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="form-114" name="forms" value="abpl-114" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="form-114" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 114 - Consumer Residential Credit Application</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Form Item 6 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="form-115" name="forms" value="abpl-115" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="form-115" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 115 - Consumer Residential Account Opening Form</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Form Item 7 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors form-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="form-116" name="forms" value="abpl-116" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="form-116" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 116 - Consumer Residential Overdraft Application</label>
+                                     </div>
+                                 </div>
+
+                             </div>
+                         </div>
+                     </div>
+
+                     <!-- Default Documents Section -->
+                     <div class="mb-6 mt-8">
+                         <div class="flex justify-between items-center mb-4">
+                             <h3 class="text-base sm:text-lg font-bold text-gray-900">Default Documents</h3>
+                             <button type="button" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded h-[38px] text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2">
+                                 Clear
+                             </button>
+                         </div>
+                         
+                         <!-- Default Documents Container -->
+                         <div class="border border-gray-300 rounded-lg overflow-hidden">
+                             <!-- Header Bar -->
+                             <div class="bg-[#137B6D] px-4 py-3 flex items-center gap-3">
+                                 <input type="checkbox" id="select-all-default" class="w-4 h-4 text-white bg-white border-white rounded focus:ring-white">
+                                 <label for="select-all-default" class="text-sm sm:text-base font-semibold text-white cursor-pointer">Select All</label>
+                             </div>
+
+                             <!-- Scrollable Default Documents List -->
+                             <div id="default-documents-list-container" class="max-h-[250px] overflow-y-auto bg-white">
+                                 <!-- Default Document Item 1 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors default-doc-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="default-doc-106" name="default-docs" value="abpl-106" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="default-doc-106" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 106 - Credit Detail Approval</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Default Document Item 2 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors default-doc-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="default-doc-104" name="default-docs" value="abpl-104" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="default-doc-104" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 104 - Consumer Residential Flexible Notice of Decreased Credit Limit</label>
+                                     </div>
+                                 </div>
+
+                                 <!-- Default Document Item 3 -->
+                                 <div class="border-b border-gray-200 px-4 py-3 hover:bg-gray-50 transition-colors default-doc-item">
+                                     <div class="flex items-center gap-3">
+                                         <input type="checkbox" id="default-doc-110" name="default-docs" value="abpl-110" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                         <label for="default-doc-110" class="text-sm sm:text-base text-gray-700 cursor-pointer flex-1">ABPL 110 - Consumer Residential Credit Limit Decrease Request</label>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+
+                     <!-- Form Signing City and Date/Time Section -->
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-6">
+                         <!-- Form Signing City -->
+                         <div class="flex flex-col gap-2">
+                             <label for="form-signing-city" class="text-sm sm:text-base font-medium text-gray-700">Form Signing City:</label>
+                             <input type="text" id="form-signing-city" name="form-signing-city" value="Toronto" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                         </div>
+                         
+                         <!-- Date/Time -->
+                         <div class="flex flex-col gap-2">
+                             <label for="form-date-time" class="text-sm sm:text-base font-medium text-gray-700">Date/Time:</label>
+                             <div class="relative">
+                                 <input type="date" id="form-date-time" name="form-date-time" value="2026-02-28" class="w-full border border-gray-300 rounded h-[38px] px-3 pr-10 text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                 <button type="button" id="date-picker-trigger" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 hover:text-gray-600 cursor-pointer pointer-events-auto bg-transparent border-none p-0" aria-label="Open date picker">
+                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                     </svg>
+                                 </button>
+                             </div>
+                         </div>
+                          <div class="flex flex-col gap-2 mt-8">
+                             <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center justify-center gap-2 w-[100px] h-[38px]">
+                                 Save
+                             </button>
+                          </div>
+                     </div>
+                 </div>
+             </div>
+
+             
+             <!-- Navigation Buttons -->
+             <div class="p-4 sm:p-6 sm:pb-0 flex place-content-between gap-4 sm:gap-x-6 mb-6">
+                <div class="flex items-center gap-2">
+                    <select id="scenario" name="scenario" class="border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        <option value="001-sk-batch-9" selected="">Use Default Printer Settings</option>
+                        <option value="002-sk-batch-10">Printer Settings 01</option>
+                        <option value="002-sk-batch-10">Printer Settings 02</option>
+                    </select>
+                    <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                        Display Insurance Forms
+                    </button>
+                    <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                        Refresh scenario
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="">Print All Duplexing:</label>
+                    <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                        Display Service Requested Forms
+                    </button>
+                    <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                        Print All Selected Forms
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                 <img src="../../../images/Prolender-logo-grey-green.png"  alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+    <script>
+        // Select All functionality and Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectAllCheckbox = document.getElementById('select-all');
+            const formCheckboxes = document.querySelectorAll('input[name="forms"]');
+            const searchInput = document.getElementById('search-form');
+            const formItems = document.querySelectorAll('.form-item');
+            const noResultsMessage = document.createElement('div');
+            noResultsMessage.className = 'px-4 py-3 text-center text-gray-500';
+            noResultsMessage.textContent = 'No forms found matching your search.';
+            noResultsMessage.style.display = 'none';
+            
+            // Get the forms list container
+            const formsListContainer = document.getElementById('forms-list-container');
+            if (formsListContainer && !formsListContainer.querySelector('.no-results')) {
+                formsListContainer.appendChild(noResultsMessage);
+            }
+            
+            // Search functionality
+            function filterForms(searchTerm) {
+                const term = searchTerm.toLowerCase().trim();
+                let visibleCount = 0;
+                
+                formItems.forEach(item => {
+                    if (!item) return;
+                    const label = item.querySelector('label');
+                    if (label) {
+                        const formText = label.textContent.toLowerCase();
+                        if (term === '' || formText.includes(term)) {
+                            item.style.display = '';
+                            visibleCount++;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+                
+                // Show/hide no results message
+                if (noResultsMessage) {
+                    if (visibleCount === 0 && term !== '') {
+                        noResultsMessage.style.display = 'block';
+                    } else {
+                        noResultsMessage.style.display = 'none';
+                    }
+                }
+            }
+            
+            // Search input event listener (real-time search)
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterForms(this.value);
+                });
+                
+                // Also search on Enter key
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        filterForms(this.value);
+                    }
+                });
+            }
+            
+            // Search button event listener
+            const buttons = document.querySelectorAll('button[type="button"]');
+            buttons.forEach(button => {
+                const buttonText = button.textContent.trim();
+                if (buttonText === 'Search') {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (searchInput) {
+                            filterForms(searchInput.value);
+                        }
+                    });
+                } else if (buttonText === 'Clear') {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (searchInput) {
+                            searchInput.value = '';
+                            filterForms('');
+                        }
+                    });
+                }
+            });
+            
+            // Select All functionality
+            if (selectAllCheckbox) {
+                selectAllCheckbox.addEventListener('change', function() {
+                    // Only check visible checkboxes
+                    formItems.forEach(item => {
+                        if (item.style.display !== 'none') {
+                            const checkbox = item.querySelector('input[type="checkbox"][name="forms"]');
+                            if (checkbox) {
+                                checkbox.checked = selectAllCheckbox.checked;
+                            }
+                        }
+                    });
+                });
+            }
+
+            // Update select all checkbox when individual checkboxes change
+            formCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const visibleCheckboxes = Array.from(formCheckboxes).filter(cb => {
+                        const formItem = cb.closest('.form-item');
+                        return formItem && formItem.style.display !== 'none';
+                    });
+                    const allChecked = visibleCheckboxes.length > 0 && visibleCheckboxes.every(cb => cb.checked);
+                    const someChecked = visibleCheckboxes.some(cb => cb.checked);
+                    if (selectAllCheckbox) {
+                        selectAllCheckbox.checked = allChecked;
+                        selectAllCheckbox.indeterminate = someChecked && !allChecked;
+                    }
+                });
+            });
+
+            // Default Documents Select All functionality
+            const selectAllDefaultCheckbox = document.getElementById('select-all-default');
+            const defaultDocCheckboxes = document.querySelectorAll('input[name="default-docs"]');
+            
+            if (selectAllDefaultCheckbox) {
+                selectAllDefaultCheckbox.addEventListener('change', function() {
+                    defaultDocCheckboxes.forEach(checkbox => {
+                        checkbox.checked = selectAllDefaultCheckbox.checked;
+                    });
+                });
+            }
+
+            // Update default documents select all checkbox when individual checkboxes change
+            defaultDocCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const allChecked = Array.from(defaultDocCheckboxes).every(cb => cb.checked);
+                    const someChecked = Array.from(defaultDocCheckboxes).some(cb => cb.checked);
+                    if (selectAllDefaultCheckbox) {
+                        selectAllDefaultCheckbox.checked = allChecked;
+                        selectAllDefaultCheckbox.indeterminate = someChecked && !allChecked;
+                    }
+                });
+            });
+
+            // Clear button for Default Documents
+            const allButtons = document.querySelectorAll('button');
+            allButtons.forEach(button => {
+                const buttonText = button.textContent.trim();
+                // Find the Clear button in the Default Documents section
+                if (buttonText === 'Clear') {
+                    const defaultDocsSection = document.querySelector('.mb-6.mt-8');
+                    if (defaultDocsSection && defaultDocsSection.contains(button)) {
+                        button.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            defaultDocCheckboxes.forEach(checkbox => {
+                                checkbox.checked = false;
+                            });
+                            if (selectAllDefaultCheckbox) {
+                                selectAllDefaultCheckbox.checked = false;
+                                selectAllDefaultCheckbox.indeterminate = false;
+                            }
+                        });
+                    }
+                }
+            });
+
+            // Date picker functionality
+            const dateTimeInput = document.getElementById('form-date-time');
+            const datePickerTrigger = document.getElementById('date-picker-trigger');
+            
+            if (dateTimeInput) {
+                // Convert DD/MM/YYYY to YYYY-MM-DD format for date input
+                const convertToDateInputFormat = (dateString) => {
+                    if (!dateString) return '';
+                    const parts = dateString.split('/');
+                    if (parts.length === 3) {
+                        return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+                    }
+                    return dateString;
+                };
+
+                // Set initial value in YYYY-MM-DD format if needed
+                if (dateTimeInput.value && dateTimeInput.value.includes('/')) {
+                    dateTimeInput.value = convertToDateInputFormat(dateTimeInput.value);
+                }
+
+                // Open date picker when clicking the calendar icon
+                if (datePickerTrigger) {
+                    datePickerTrigger.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dateTimeInput.focus();
+                        // Use showPicker() if available (modern browsers)
+                        if (dateTimeInput.showPicker) {
+                            try {
+                                dateTimeInput.showPicker();
+                            } catch (err) {
+                                // Fallback to click if showPicker fails
+                                dateTimeInput.click();
+                            }
+                        } else {
+                            // Fallback for older browsers
+                            dateTimeInput.click();
+                        }
+                    });
+                }
+
+                // Also open date picker when clicking on the input field
+                dateTimeInput.addEventListener('click', function() {
+                    if (this.showPicker) {
+                        try {
+                            this.showPicker();
+                        } catch (err) {
+                            // Browser will handle it automatically
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

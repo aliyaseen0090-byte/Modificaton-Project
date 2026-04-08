@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Applications - Account Opening / Overdraft - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Page Header -->
+        <div class="mb-4 sm:mb-6">
+            <div class="flex flex-col justify-between sm:flex-row items-start sm:items-center gap-4 mb-3">
+                <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">Review Exiting Applications - By Status</h1>
+                <!-- <p class="text-sm sm:text-base text-gray-600 mt-1">Account Opening / Overdraft Process</p> -->
+                
+                <!-- Filter By Dropdown -->
+                <div class="mt-4 flex items-center gap-3">
+                    <label for="filterByStatus" class="text-sm sm:text-base font-medium text-gray-700">Filter By Status:</label>
+                    <select 
+                        id="filterByStatus"
+                        name="filterByStatus"
+                        aria-label="Filter by status"
+                        class="border border-gray-300 rounded px-3 py-1.5 h-[38px] text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[180px]">
+                        <option value="" selected>All Statuses</option>
+                        <option value="Pending" >Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Declined">Declined</option>
+                        <option value="Override">Override</option>
+                        <option value="Committed">Committed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Applications Table -->
+        <section aria-label="Pending applications list" class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <h2 class="text-base sm:text-[18px] font-bold text-gray-800 p-4 sm:p-6 pb-3 sm:pb-4 border-b border-gray-200">
+                Pending Applications
+            </h2>
+            
+            <!-- Table -->
+            <div class="overflow-x-auto" role="region" aria-label="Pending Applications table">
+                <table class="w-full min-w-[600px]" role="table" aria-label="Pending Applications">
+                    <caption class="sr-only">Table displaying pending applications with ownership, product types, member name, CIF number, and status</caption>
+                    <thead>
+                        <tr class="border-b border-gray-200 bg-[#137b6d]">
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Ownership</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Product Types</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm cursor-pointer hover:bg-[#0f5d52] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#137b6d] transition-colors" data-sort="memberName" tabindex="0" role="button" aria-label="Sort by Member Name">
+                                Member Name
+                                <span class="sort-icon inline-block ml-1" aria-hidden="true">⇅</span>
+                            </th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">CIF Number</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm cursor-pointer hover:bg-[#0f5d52] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#137b6d] transition-colors" data-sort="status" tabindex="0" role="button" aria-label="Sort by Status">
+                                Status
+                                <span class="sort-icon inline-block ml-1" aria-hidden="true">⇅</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingApplicationsTableBody">
+                        <!-- Table rows will be dynamically generated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Message and Pagination -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 sm:p-6 pt-4 border-t border-gray-200">
+                
+                <div class="text-sm text-gray-600" id="searchMessage" role="status" aria-live="polite">
+                    <!-- Search message will be displayed here -->
+                </div>
+                
+                <!-- Per Page and Pagination -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <!-- Per Page Dropdown -->
+                    <div class="flex items-center gap-2">
+                        <label for="perPageSelect" class="text-sm text-gray-700 font-medium">
+                            Records per page:
+                        </label>
+                        <select 
+                            id="perPageSelect"
+                            name="perPage"
+                            aria-label="Records per page"
+                            class="border border-gray-300 rounded px-3 py-1.5 h-[38px] text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[80px]">
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div id="paginationContainer" class="flex items-center gap-2" role="navigation" aria-label="Table pagination">
+                        <!-- Pagination buttons will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                 <img src="../../../images/Prolender-logo-grey-green.png"  alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+    <script>
+        // Pending Applications data with different statuses
+        const pendingApplicationsData = [
+            // Pending status (10 records)
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "Jason Hill",
+                cifNumber: "43920",
+                status: "Pending"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Savings Account",
+                memberName: "Macy Smith",
+                cifNumber: "43921",
+                status: "Pending"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing Account",
+                memberName: "John Doe",
+                cifNumber: "43922",
+                status: "Declined"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Investment Account",
+                memberName: "Sarah Johnson",
+                cifNumber: "43923",
+                status: "Approved"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "Michael Brown",
+                cifNumber: "43924",
+                status: "Pending"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Savings Account",
+                memberName: "Emily Davis",
+                cifNumber: "43925",
+                status: "Pending"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing Account",
+                memberName: "David Wilson",
+                cifNumber: "43926",
+                status: "Approved"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Investment Account",
+                memberName: "Lisa Anderson",
+                cifNumber: "43927",
+                status: "Committed"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "Robert Taylor",
+                cifNumber: "43928",
+                status: "Pending"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Savings Account",
+                memberName: "Jennifer Martinez",
+                cifNumber: "43929",
+                status: "Pending"
+            },
+            // Approved status (5 records)
+            {
+                ownership: "Single",
+                productTypes: "Chequing Account",
+                memberName: "William Thomas",
+                cifNumber: "43930",
+                status: "Approved"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Investment Account",
+                memberName: "Patricia Jackson",
+                cifNumber: "43931",
+                status: "Approved"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "James White",
+                cifNumber: "43932",
+                status: "Approved"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Savings Account",
+                memberName: "Linda Harris",
+                cifNumber: "43933",
+                status: "Approved"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing Account",
+                memberName: "Christopher Martin",
+                cifNumber: "43934",
+                status: "Approved"
+            },
+            // Declined status (5 records)
+            {
+                ownership: "Joint",
+                productTypes: "Investment Account",
+                memberName: "Barbara Thompson",
+                cifNumber: "43935",
+                status: "Declined"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "Daniel Garcia",
+                cifNumber: "43936",
+                status: "Declined"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Savings Account",
+                memberName: "Susan Martinez",
+                cifNumber: "43937",
+                status: "Declined"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing Account",
+                memberName: "Matthew Robinson",
+                cifNumber: "43938",
+                status: "Declined"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Investment Account",
+                memberName: "Karen Clark",
+                cifNumber: "43939",
+                status: "Declined"
+            },
+            // Override status (3 records)
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "Anthony Rodriguez",
+                cifNumber: "43940",
+                status: "Override"
+            },
+            {
+                ownership: "Joint",
+                productTypes: "Savings Account",
+                memberName: "Nancy Lewis",
+                cifNumber: "43941",
+                status: "Override"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing Account",
+                memberName: "Mark Lee",
+                cifNumber: "43942",
+                status: "Override"
+            },
+            // Committed status (2 records)
+            {
+                ownership: "Joint",
+                productTypes: "Investment Account",
+                memberName: "Betty Walker",
+                cifNumber: "43943",
+                status: "Committed"
+            },
+            {
+                ownership: "Single",
+                productTypes: "Chequing w/ OD",
+                memberName: "Donald Hall",
+                cifNumber: "43944",
+                status: "Committed"
+            }
+        ];
+
+        // Pending Applications page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const pendingApplicationsTableBody = document.getElementById('pendingApplicationsTableBody');
+            const perPageSelect = document.getElementById('perPageSelect');
+            const paginationContainer = document.getElementById('paginationContainer');
+            const searchMessage = document.getElementById('searchMessage');
+            const filterByStatus = document.getElementById('filterByStatus');
+
+            let currentPage = 1;
+            let recordsPerPage = 10;
+            let filteredData = [...pendingApplicationsData];
+
+            // Function to get status badge with appropriate color (matching index.html style)
+            function getStatusBadge(status) {
+                const statusClasses = {
+                    'Pending': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                    'Approved': 'bg-green-100 text-green-800 border-green-300',
+                    'Declined': 'bg-red-100 text-red-800 border-red-300',
+                    'Override': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                    'Committed': 'bg-blue-100 text-blue-800 border-blue-300'
+                };
+                const badgeClass = statusClasses[status] || 'bg-gray-100 text-gray-800 border-gray-300';
+                return `<span class="px-2 sm:px-3 py-1 rounded-full text-xs font-medium border ${badgeClass}" aria-label="Status: ${status}">${status}</span>`;
+            }
+
+            // Function to sort data
+            function sortData(data, column, direction) {
+                if (!column || !direction) return [...data];
+                
+                return [...data].sort((a, b) => {
+                    let aVal, bVal;
+                    
+                    switch (column) {
+                        case 'memberName':
+                            aVal = (a.memberName || '').toLowerCase();
+                            bVal = (b.memberName || '').toLowerCase();
+                            break;
+                        case 'status':
+                            aVal = (a.status || '').toLowerCase();
+                            bVal = (b.status || '').toLowerCase();
+                            break;
+                        default:
+                            return 0;
+                    }
+                    
+                    if (aVal < bVal) return direction === 'asc' ? -1 : 1;
+                    if (aVal > bVal) return direction === 'asc' ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            // Function to render table rows
+            function renderTable(data) {
+                if (!pendingApplicationsTableBody) return;
+
+                // Apply sorting if active
+                let sortedData = [...data];
+                if (currentSort.column && currentSort.direction) {
+                    sortedData = sortData(sortedData, currentSort.column, currentSort.direction);
+                }
+
+                // Clear existing rows
+                pendingApplicationsTableBody.innerHTML = '';
+
+                if (sortedData.length === 0) {
+                    // Show empty state
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.className = 'border-b border-gray-100';
+                    emptyRow.innerHTML = `
+                        <td colspan="5" class="py-8 px-4 sm:px-6 text-center text-sm text-gray-500">
+                            No pending applications found.
+                        </td>
+                    `;
+                    pendingApplicationsTableBody.appendChild(emptyRow);
+                    return;
+                }
+
+                // Calculate pagination
+                const startIndex = (currentPage - 1) * recordsPerPage;
+                const endIndex = startIndex + recordsPerPage;
+                const paginatedData = sortedData.slice(startIndex, endIndex);
+
+                // Render data rows
+                paginatedData.forEach((application, index) => {
+                    const row = document.createElement('tr');
+                    row.className = 'table-row border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors';
+                    row.setAttribute('tabindex', '0');
+                    row.setAttribute('role', 'button');
+                    row.setAttribute('data-index', index);
+                    
+                    row.innerHTML = `
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${application.ownership}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${application.productTypes}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${application.memberName}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${application.cifNumber}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">
+                            ${getStatusBadge(application.status)}
+                        </td>
+                    `;
+
+                    // Add click handler - redirect to approval page
+                    row.addEventListener('click', () => {
+                        // Navigate to approval page
+                        window.location.href = `approval.html?member=${encodeURIComponent(application.memberName)}&cif=${application.cifNumber}`;
+                    });
+
+                    // Keyboard support
+                    row.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            row.click();
+                        }
+                    });
+
+                    pendingApplicationsTableBody.appendChild(row);
+                });
+
+                // Update pagination controls
+                updatePagination(sortedData.length);
+                updateSearchMessage(sortedData.length);
+            }
+
+            // Function to handle sorting
+            function sortTable(column) {
+                const direction = currentSort.column === column && currentSort.direction === 'asc' ? 'desc' : 'asc';
+                currentSort = { column, direction };
+                
+                // Reset to first page when sorting
+                currentPage = 1;
+                
+                // Update sort icons and ARIA labels
+                document.querySelectorAll('th[data-sort]').forEach(th => {
+                    th.classList.remove('sorted-asc', 'sorted-desc');
+                    const sortColumn = th.dataset.sort;
+                    const columnName = th.textContent.trim().replace('⇅', '').trim();
+                    
+                    if (sortColumn === column) {
+                        th.classList.add(direction === 'asc' ? 'sorted-asc' : 'sorted-desc');
+                        th.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
+                        th.setAttribute('aria-label', `Sorted by ${columnName}, ${direction === 'asc' ? 'ascending' : 'descending'}. Click to sort ${direction === 'asc' ? 'descending' : 'ascending'}`);
+                        
+                        // Update sort icon
+                        const sortIcon = th.querySelector('.sort-icon');
+                        if (sortIcon) {
+                            sortIcon.textContent = direction === 'asc' ? '↑' : '↓';
+                        }
+                    } else {
+                        th.removeAttribute('aria-sort');
+                        th.setAttribute('aria-label', `Sort by ${columnName}`);
+                        const sortIcon = th.querySelector('.sort-icon');
+                        if (sortIcon) {
+                            sortIcon.textContent = '⇅';
+                        }
+                    }
+                });
+                
+                renderTable(filteredData);
+            }
+
+            // Function to update pagination
+            function updatePagination(totalRecords) {
+                if (!paginationContainer) return;
+                
+                const totalPages = Math.ceil(totalRecords / recordsPerPage);
+                paginationContainer.innerHTML = '';
+
+                if (totalPages === 0) return;
+
+                // Previous button (left arrow) - only show if not on first page
+                if (currentPage > 1) {
+                    const prevBtn = document.createElement('button');
+                    prevBtn.className = 'w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                    prevBtn.setAttribute('aria-label', 'Go to previous page');
+                    prevBtn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    `;
+                    prevBtn.addEventListener('click', () => {
+                        if (currentPage > 1) {
+                            currentPage--;
+                            renderTable(filteredData);
+                        }
+                    });
+                    paginationContainer.appendChild(prevBtn);
+                }
+
+                // Page number buttons
+                // Show up to 3 page numbers around current page
+                let startPage = Math.max(1, currentPage - 1);
+                let endPage = Math.min(totalPages, currentPage + 1);
+
+                // Adjust if we're near the start or end
+                if (endPage - startPage < 2) {
+                    if (startPage === 1 && totalPages >= 3) {
+                        endPage = Math.min(3, totalPages);
+                    } else if (endPage === totalPages && totalPages >= 3) {
+                        startPage = Math.max(1, totalPages - 2);
+                    }
+                }
+
+                for (let i = startPage; i <= endPage; i++) {
+                    if (i === currentPage) {
+                        // Active page - circular button with teal-green background
+                        const activeBtn = document.createElement('button');
+                        activeBtn.className = 'w-8 h-8 rounded-full bg-[#137b6d] text-white text-sm font-medium hover:bg-[#0f5d52] transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                        activeBtn.setAttribute('aria-label', `Page ${i}`);
+                        activeBtn.setAttribute('aria-current', 'page');
+                        activeBtn.textContent = i;
+                        activeBtn.addEventListener('click', () => {
+                            currentPage = i;
+                            renderTable(filteredData);
+                        });
+                        paginationContainer.appendChild(activeBtn);
+                    } else {
+                        // Inactive pages - plain text (not in circles)
+                        const inactiveBtn = document.createElement('button');
+                        inactiveBtn.className = 'text-gray-700 text-sm font-medium hover:text-[#137b6d] transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 px-1';
+                        inactiveBtn.setAttribute('aria-label', `Go to page ${i}`);
+                        inactiveBtn.textContent = i;
+                        inactiveBtn.addEventListener('click', () => {
+                            currentPage = i;
+                            renderTable(filteredData);
+                        });
+                        paginationContainer.appendChild(inactiveBtn);
+                    }
+                }
+
+                // Next button (right arrow) - only show if not on last page
+                if (currentPage < totalPages) {
+                    const nextBtn = document.createElement('button');
+                    nextBtn.className = 'w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                    nextBtn.setAttribute('aria-label', 'Go to next page');
+                    nextBtn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    `;
+                    nextBtn.addEventListener('click', () => {
+                        if (currentPage < totalPages) {
+                            currentPage++;
+                            renderTable(filteredData);
+                        }
+                    });
+                    paginationContainer.appendChild(nextBtn);
+                }
+            }
+
+            // Function to update search message
+            function updateSearchMessage(totalRecords) {
+                if (searchMessage) {
+                    const selectedStatus = filterByStatus ? filterByStatus.value : '';
+                    const statusText = selectedStatus === '' ? '' : selectedStatus.toLowerCase() + ' ';
+                    
+                    if (totalRecords === 0) {
+                        if (selectedStatus === '') {
+                            searchMessage.textContent = 'No applications found.';
+                        } else {
+                            searchMessage.textContent = `No ${statusText}applications found.`;
+                        }
+                    } else {
+                        const startIndex = (currentPage - 1) * recordsPerPage + 1;
+                        const endIndex = Math.min(currentPage * recordsPerPage, totalRecords);
+                        if (selectedStatus === '') {
+                            searchMessage.textContent = `Showing ${startIndex} to ${endIndex} of ${totalRecords} applications`;
+                        } else {
+                            searchMessage.textContent = `Showing ${startIndex} to ${endIndex} of ${totalRecords} ${statusText}applications`;
+                        }
+                    }
+                }
+            }
+
+            // Per page change handler
+            if (perPageSelect) {
+                perPageSelect.addEventListener('change', function() {
+                    recordsPerPage = parseInt(this.value);
+                    currentPage = 1;
+                    renderTable(filteredData);
+                });
+            }
+
+
+            // Attach sort listeners for sortable columns
+            const sortableHeaders = document.querySelectorAll('th[data-sort]');
+            sortableHeaders.forEach(header => {
+                const sortColumn = header.dataset.sort;
+                
+                // Set initial ARIA attributes
+                const columnName = header.textContent.trim().replace('⇅', '').trim();
+                header.setAttribute('aria-label', `Sort by ${columnName}`);
+                
+                header.addEventListener('click', () => {
+                    sortTable(sortColumn);
+                });
+                
+                // Keyboard support for sorting
+                header.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        sortTable(sortColumn);
+                    }
+                });
+            });
+
+            // Filter by status handler
+            if (filterByStatus) {
+                filterByStatus.addEventListener('change', function() {
+                    const selectedStatus = this.value;
+                    
+                    if (selectedStatus === '') {
+                        // Show all applications
+                        filteredData = [...pendingApplicationsData];
+                    } else {
+                        // Filter by selected status
+                        filteredData = pendingApplicationsData.filter(app => app.status === selectedStatus);
+                    }
+                    
+                    // Reset to first page and clear sorting when filtering
+                    currentPage = 1;
+                    currentSort = { column: null, direction: null };
+                    
+                    // Reset all sort icons
+                    document.querySelectorAll('th[data-sort]').forEach(th => {
+                        th.classList.remove('sorted-asc', 'sorted-desc');
+                        th.removeAttribute('aria-sort');
+                        const columnName = th.textContent.trim().replace('⇅', '').trim();
+                        th.setAttribute('aria-label', `Sort by ${columnName}`);
+                        const sortIcon = th.querySelector('.sort-icon');
+                        if (sortIcon) {
+                            sortIcon.textContent = '⇅';
+                        }
+                    });
+                    
+                    renderTable(filteredData);
+                });
+            }
+
+            // Initial render
+            renderTable(filteredData);
+        });
+    </script>
+</body>
+</html>
+

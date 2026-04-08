@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Application - Account Opening / Overdraft Process - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Top Header Bar -->
+        <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">New Application</h1>
+                <p class="text-sm sm:text-base text-gray-600 mt-1">Account Opening / Overdraft Process</p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-lg px-3 py-2 flex items-center gap-2 shadow-sm">
+                <!-- <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg> -->
+                <img src="../../../images/status-icon.png" alt="Status Icon"  class="w-[18px] h-[18px]">
+                <span class="text-sm font-medium">
+                    <span class="text-gray-700">Status:</span>
+                    <span class="text-orange-600 ml-1">New Application</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Application Progress Indicator -->
+        <div class="mb-6 sm:mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center w-full max-w-[1200px] relative">
+                    <!-- Connecting Line -->
+                    <div class="absolute top-4 left-28 right-28 h-0.5 bg-gray-300 z-0"></div>
+                    
+                    <!-- Step 1: Application Details (Active) -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Application Details</span>
+                    </div>
+                    
+                    <!-- Step 2: Personal Information -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Personal Information</span>
+                    </div>
+                    
+                    <!-- Step 3: Approval -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Approval</span>
+                    </div>
+                    
+                    <!-- Step 4: Committal -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Committal</span>
+                    </div>
+                    
+                    <!-- Step 5: Print Application Forms -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Print Application Forms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <!-- Section 1: Application Type -->
+            <div class="border-b border-gray-200">
+                <div class="bg-[#137B6D] px-4 sm:px-6 py-3 rounded-t-[15px] flex items-center gap-2">
+                    <span class="text-[#137B6D] bg-white rounded-[4px] w-6 h-6 flex items-center justify-center">1</span>
+                    <h2 class="text-base sm:text-lg font-bold text-white"> Application Type</h2>
+                </div>
+                <div class="p-4 sm:p-6 sm:pb-0">
+                    <!-- Application Type Fields in One Row -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Number of Applicants -->
+                        <div class="flex flex-col gap-2">
+                            <label for="number-of-applicants" class="text-sm sm:text-base font-medium text-gray-700">Number of Applicants:</label>
+                            <select id="number-of-applicants" name="number-of-applicants" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+
+                        <!-- Account Ownership -->
+                        <div class="flex flex-col gap-2">
+                            <label for="account-ownership" class="text-sm sm:text-base font-medium text-gray-700">Account Ownership:</label>
+                            <select id="account-ownership" name="account-ownership" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="single" selected>Single</option>
+                                <option value="joint">Joint</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+
+                        <!-- Is Applicant #1 an Existing CU Member? -->
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700">Is Applicant #1 an Existing CU Member?</label>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="existing-member" value="yes" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                    <span class="text-sm sm:text-base text-gray-700">Yes</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="existing-member" value="no" checked class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                    <span class="text-sm sm:text-base text-gray-700">No</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="share" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                    <span class="text-sm sm:text-base text-gray-700">Share</span>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- CIF # -->
+                        <div class="flex flex-col gap-2">
+                            <label for="cif-number" class="text-sm sm:text-base font-medium text-gray-700 ">CIF #:</label>
+                            <div class="flex-1 sm:max-w-md flex gap-2">
+                                <input type="text" id="cif-number" name="cif-number" placeholder="Search CIF #" class="flex-1 border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <button type="button" id="cif-search-button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-4 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2">
+                                    Search
+                                </button>
+                                <button type="button" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            
+
+            <!-- Section 2: Accounts -->
+                <div class="px-4 sm:px-6 py-3 flex items-center">
+                    <h2 class="text-base sm:text-lg font-bold text-gray-900">Accounts</h2>
+                    <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                </div>
+                <div class="p-4 sm:p-6 sm:pt-3 space-y-4 sm:space-y-4">
+                    <!-- Amount Requested -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-2">
+                        <div class="flex flex-col gap-2">
+                            <label for="amount-requested" class="text-sm sm:text-base font-medium text-gray-700">Amount Requested:</label>
+                            <div class="flex-1 relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-700 text-sm sm:text-base">$</span>
+                                <input type="number" id="amount-requested" name="amount-requested" value="0.00" step="0.01" class="w-full border border-gray-300 rounded h-[38px] pl-6 pr-3 text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account #1 Typezzz -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="account-1-type" class="text-sm sm:text-base font-medium text-gray-700 ">Account #1 Type:</label>
+                            <div class="flex-1 flex items-center gap-3">
+                                <select id="account-1-type" name="account-1-type" class="flex-1 border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                    <option value="chequing" selected>Chequing</option>
+                                    <option value="savings">Savings</option>
+                                    <option value="investment">Investment</option>
+                                </select>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="account-1-overdraft" checked class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                    <span class="text-sm sm:text-base text-gray-700">w/ overdraft</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700 min-w-[180px]"></label>
+                            <div class="flex-1 ">
+                                <label for="account-1-for" class="text-sm text-gray-600 mb-1 block">for Account #</label>
+                                <input type="text" id="account-1-for" name="account-1-for" value="N/A" readonly class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-500 bg-gray-200 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Account #1 Type -->
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="account-1-type" class="text-sm sm:text-base font-medium text-gray-700 ">Account #2 Type:</label>
+                            <div class="flex-1 flex items-center gap-3">
+                                <select id="account-1-type" name="account-1-type" class="flex-1 border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                    <option value="chequing" selected>Chequing</option>
+                                    <option value="savings">Savings</option>
+                                    <option value="investment">Investment</option>
+                                </select>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="account-1-overdraft" checked class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                    <span class="text-sm sm:text-base text-gray-700">w/ overdraft</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700 min-w-[180px]"></label>
+                            <div class="flex-1 ">
+                                <label for="account-1-for" class="text-sm text-gray-600 mb-1 block">for Account #</label>
+                                <input type="text" id="account-1-for" name="account-1-for" value="N/A" readonly class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-500 bg-gray-200 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Third Party Question -->
+                        <div class="flex flex-col gap-2">
+                            <label for="third-party" class="text-sm sm:text-base font-medium text-gray-700 min-w-[180px]">Will this credit account be used by or on behalf of a third party (someone other than a co-borrower)?</label>
+                            <select id="third-party" name="third-party" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="" selected>Choose One</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                            <span id="third-party-error" class="text-red-500 text-sm hidden">This field is mandatory</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+            </div>    
+            <div class="sm:m-5 flex justify-end items-end gap-2">
+                <a href="account-opening.html" class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 min-w-[100px] flex items-center gap-2 justify-center">
+                    Cancel
+                </a>
+                <button type="button" id="next-button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px] justify-center">
+                    Next
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Buttons -->
+        
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                 <img src="../../../images/Prolender-logo-grey-green.png"  alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+    <script>
+        // Handle CIF search button click
+        document.addEventListener('DOMContentLoaded', () => {
+            const cifSearchButton = document.getElementById('cif-search-button');
+            const cifNumberInput = document.getElementById('cif-number');
+            
+            if (cifSearchButton) {
+                cifSearchButton.addEventListener('click', () => {
+                    const cifValue = cifNumberInput ? cifNumberInput.value.trim() : '';
+                    const searchUrl = 'cif-search.html' + (cifValue ? `?cif=${encodeURIComponent(cifValue)}` : '') + '&return=new-application.html';
+                    window.location.href = searchUrl;
+                });
+            }
+
+            // Check if CIF number is passed via URL parameter (from search page)
+            const urlParams = new URLSearchParams(window.location.search);
+            const cifParam = urlParams.get('cif');
+            if (cifParam && cifNumberInput) {
+                cifNumberInput.value = cifParam;
+            }
+
+            // Handle Next button click with validation
+            const nextButton = document.getElementById('next-button');
+            const thirdPartySelect = document.getElementById('third-party');
+            const thirdPartyError = document.getElementById('third-party-error');
+            
+            if (nextButton && thirdPartySelect) {
+                nextButton.addEventListener('click', () => {
+                    // Remove any previous error styling and message
+                    thirdPartySelect.classList.remove('border-red-500');
+                    thirdPartySelect.classList.add('border-gray-300');
+                    if (thirdPartyError) {
+                        thirdPartyError.classList.add('hidden');
+                    }
+                    
+                    // Check if "Choose One" is selected (value is empty)
+                    if (thirdPartySelect.value === '') {
+                        // Show error by adding red border
+                        thirdPartySelect.classList.remove('border-gray-300');
+                        thirdPartySelect.classList.add('border-red-500');
+                        
+                        // Show error message
+                        if (thirdPartyError) {
+                            thirdPartyError.classList.remove('hidden');
+                        }
+                        
+                        // Focus on the dropdown
+                        thirdPartySelect.focus();
+                        
+                        // Prevent navigation
+                        return false;
+                    } else {
+                        // Valid selection, proceed to next page
+                        window.location.href = 'personal-information.html';
+                    }
+                });
+
+                // Remove error styling and message when user changes selection
+                thirdPartySelect.addEventListener('change', () => {
+                    if (thirdPartySelect.value !== '') {
+                        thirdPartySelect.classList.remove('border-red-500');
+                        thirdPartySelect.classList.add('border-gray-300');
+                        if (thirdPartyError) {
+                            thirdPartyError.classList.add('hidden');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

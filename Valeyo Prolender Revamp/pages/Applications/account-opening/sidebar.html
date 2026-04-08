@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Side Bar - Account Opening / Overdraft - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    },
+                    screens:{
+                        'xs' : '480px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+
+<body class="min-h-screen font-sans flex flex-col ">
+
+    <!-- navigattionbar -->
+    <div id="header-placeholder">
+        <!-- Skip to main content link -->
+        <a href="#main-content"
+            class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Skip to main content
+        </a>
+
+        <!-- Header -->
+        <header role="banner"
+            class="bg-white border-b border-gray-200 px-3 sm:px-6 py-3 sm:py-4 flex-shrink-0 shadow-[0_1px_5px_rgba(0,0,0,0.15)]">
+            <div class="flex justify-between items-center w-full">
+                <div class="text-xl sm:text-2xl font-bold text-blue-600">
+                    <a href="../../../index.html" aria-label="covaleyo home">
+                        <img src="../../../images/logo.png" alt="covaleyo logo" class="h-8 sm:h-auto">
+                    </a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <nav id="mobileMenu" role="navigation" aria-label="Main navigation"
+                        class="hidden sm:flex flex-wrap gap-3 sm:gap-6 text-sm sm:text-base">
+                        <!-- Main Level Link -->
+                        <a href="../../../pages/Applications/account-opening/new-application.html"
+                            class="text-gray-700 hover:text-nav-hover transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded px-1">
+                            Create new Account/Overdraft review
+                        </a>
+                        <!-- Single Dropdown Menu -->
+                        <div class="relative dropdown-container group">
+                            <button
+                                class="text-gray-700 hover:text-nav-hover transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded px-1 flex items-center gap-1"
+                                aria-expanded="false" aria-haspopup="true" aria-controls="account-opening-menu">
+                                Review Exiting Applications
+                                <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="account-opening-menu"
+                                class="dropdown-menu absolute top-full left-0 w-56 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible transform translate-y-2 transition-all duration-300 ease-out z-50">
+                                <div class="py-2">
+                                    <a href="../../../pages/Applications/account-opening/pending-applications.html"
+                                        class="dropdown-item block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">By
+                                        Status</a>
+                                    <!-- Removed 3rd level dropdown - old code below -->
+                                    <div class="dropdown-item relative group/item" style="display: none;">
+                                        <a href="#"
+                                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">
+                                            <span class="flex items-center justify-between">
+                                                By Status
+                                                <svg class="w-4 h-4 opacity-1 group-hover/item:opacity-100 transition-opacity"
+                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                                </svg>
+                                            </span>
+                                        </a>
+                                        <!-- 3rd level submenu -->
+                                        <div class="dropdown-submenu absolute left-full top-0 -ml-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 translate-x-2 transition-all duration-200 group-hover/item:opacity-100 group-hover/item:visible group-hover/item:translate-x-0 z-50"
+                                            style="opacity: 0; visibility: hidden; transform: translateX(0.5rem); pointer-events: none;">
+                                            <div class="py-2">
+                                                <a href="#"
+                                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">Pending</a>
+                                                <a href="#"
+                                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">Approved</a>
+                                                <a href="#"
+                                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">Declined</a>
+                                                <a href="#"
+                                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">Override</a>
+                                                <a href="#"
+                                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">Committed</a>
+                                            </div>
+
+
+
+
+
+
+
+
+
+
+                                        </div>
+                                    </div>
+                                    <a href="../../../pages/Applications/account-opening/by-member.html"
+                                        class="dropdown-item block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">By
+                                        Member</a>
+                                    <a href="../../../pages/Applications/account-opening/by-current-member.html"
+                                        class="dropdown-item block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">By
+                                        Current Member</a>
+                                    <a href="../../../pages/Applications/account-opening/by-lender.html"
+                                        class="dropdown-item block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">By
+                                        Lender</a>
+                                    <a href="../../../pages/Applications/account-opening/by-current-lender.html"
+                                        class="dropdown-item block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-nav-hover transition-colors">By
+                                        Current Lender</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                    <button id="mobileMenuToggle"
+                        class="sm:hidden text-gray-700 hover:text-nav-hover focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded p-1"
+                        aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenuDropdown" type="button">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                            <path id="closeIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                    <a href="../../../index.html"
+                        class="bg-[#137b6d] text-white hover:bg-[#0f5d52] focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 rounded px-3 py-1.5 text-sm font-medium transition-colors flex items-center gap-2"
+                        aria-label="Return to ProLender">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                        Return to ProLender
+                    </a>
+                    <button id="closeButton"
+                        class="bg-[#137b6d] text-white hover:bg-[#0f5d52] focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 rounded px-3 py-1.5 text-sm font-medium transition-colors"
+                        aria-label="Close" type="button">
+                        Close
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu Dropdown -->
+            <nav id="mobileMenuDropdown" role="navigation" aria-label="Mobile navigation"
+                class="hidden sm:hidden mt-3 pt-3 border-t border-gray-200">
+                <div class="flex flex-col gap-1">
+                    <a href="../../../pages/Applications/account-opening/new-application.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm font-semibold">Create new
+                        Account/Overdraft review</a>
+                    <a href="../../../index.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">Home</a>
+                    <a href="../../../check-new-applications.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">Check New Applications</a>
+                    <a href="../../../pages/Applications/account-opening/account-opening.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">Account
+                        Opening/Overdraft</a>
+                    <a href="../../../pages/Applications/account-opening/pending-applications.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">By Status</a>
+                    <a href="../../../pages/Applications/account-opening/by-member.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">By Member</a>
+                    <a href="../../../pages/Applications/account-opening/by-current-member.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">By Current Member</a>
+                    <a href="../../../pages/Applications/account-opening/by-lender.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">By Lender</a>
+                    <a href="../../../pages/Applications/account-opening/by-current-lender.html"
+                        class="block text-gray-600 hover:text-nav-hover py-1.5 px-2 text-sm">By Current Lender</a>
+                </div>
+            </nav>
+        </header>
+    </div>
+
+
+    <!-- side bar -->
+    <div class="flex flex-1 overflow-y-auto xs:text-base ">
+        <div class="bg-[#b5b9e5] rounded border-2 border-blue-800 w-[300px] m-5 xs:min-h-[220px] xs:max-h-[220px] h-[170px]">
+            <div class="relative">
+
+                <!-- onclick -->
+                <button class="w-full text-left" onclick="tooglemenu('profile-type-menu')">
+                    <h1 class="p-4 hover:bg-blue-600">Select Profile Type</h1>
+                </button>
+
+                <!-- onclick action perform -->
+                <div class="hidden absolute left-0 top-full w-full bg-blue-200 border border-gray-300 shadow-md z-10"
+                    id="profile-type-menu">
+                    <a class="block p-4 hover:bg-blue-100" href="">Individual</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Business</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Corporate</a>
+                </div>
+            </div>
+
+            <!-- line1  -->
+            <div class="h-[1px] bg-gray-300"></div>
+
+            <!-- Compliance -->
+            <div class="relative">
+                <button class="flex justify-between hover:bg-blue-600 w-full text-left"
+                    onclick="tooglemenu('compliance-type-menu')">
+                    <h1 class="p-4">Complience</h1>
+                    <p class="p-4"> > </p>
+                </button>
+
+                <!-- Compliance menu -->
+                <div class="hidden absolute left-0 top-full w-full bg-blue-200 border border-gray-300 shadow-md z-10"
+                    id="compliance-type-menu">
+                    <a class="block p-4 hover:bg-blue-100" href="">KYC Information</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Document Upload</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">AML Screening</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Risk Profiling</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Source of Funds</a>
+                </div>
+            </div>
+
+            <!-- line2  -->
+            <div class="h-[1px] bg-gray-300 "></div>
+
+            <!-- prduct type  -->
+            <div class="relative">
+                <button class="w-full text-left" onclick="tooglemenu('product-type-menu')">
+                    <h1 class="p-4 hover:bg-blue-600 ">Select Product Type</h1>
+                </button>
+
+
+                <!-- products menu  -->
+                <div class="hidden absolute left-0 top-full w-full bg-blue-200 border border-gray-300 shadow-md z-10"
+                    id="product-type-menu">
+                    <a class="block p-4 hover:bg-blue-100" href="">Current Account</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Overdraft</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Business Loan</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Working Capital</a>
+                    <a class="block p-4 hover:bg-blue-100" href="">Trade Finance</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- right content -->
+        <div class="w-full my-6 mr-6">
+            <div class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+                <!-- right content head -->
+                <div class="bg-[#137B6D] px-4 sm:px-6 py-3 rounded-t-[15px] flex items-center gap-2">
+                    <span
+                        class="text-[#137B6D] bg-white rounded-[4px] w-6 h-6 flex items-center justify-center">1</span>
+                    <h2 class="text-base sm:text-lg font-bold text-white"> Application Type</h2>
+                </div>
+                <!-- basic Information section header -->
+                <div class="flex items-center gap-2 m-4">
+                    <h1 class="font-bold ">Basic Member Information</h1>
+                    <div class="flex-grow h-[2px] bg-gray-300 "></div>
+                </div>
+                <!-- basic Information field -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+                    <!-- First Name -->
+                    <div class="flex flex-col gap-2">
+                        <label for="first-name" class="text-sm sm:text-base font-medium text-gray-700">First
+                            Name</label>
+                        <input type="text" id="first-name" name="first-name" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+
+                    <!-- Middle/First Name -->
+                    <div class="flex flex-col gap-2">
+                        <label for="middle-name" class="text-sm sm:text-base font-medium text-gray-700">First
+                            Name</label>
+                        <input type="text" id="middle-name" name="first-name" placeholder=""
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+
+                    <!-- Last/First Name -->
+                    <div class="flex flex-col gap-2">
+                        <label for="last-name" class="text-sm sm:text-base font-medium text-gray-700">First Name</label>
+                        <input type="text" id="last-name" name="first-name" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                </div>
+
+                <!-- Date of Birth Section -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm sm:text-base font-medium text-gray-700">Date of Birth:</label>
+
+                        <!-- birth field -->
+                        <select id="dob-year" name="dob-year"
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value="" selected></option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                    </div>
+
+                    <!-- Spin field -->
+                    <div class="flex flex-col gap-2">
+                        <label for="middle-name" class="text-sm sm:text-base font-medium text-gray-700">Spin</label>
+                        <input type="text" id="" name="Spinfield" placeholder=""
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+
+                    <!-- Streat field -->
+                    <div class="flex flex-col gap-2">
+                        <label for="last-name" class="text-sm sm:text-base font-medium text-gray-700">Streat No</label>
+                        <input type="text" id="" name="streat-no" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                </div>
+
+                <!-- streat section -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+
+                    <!-- street type  -->
+                    <div class="flex flex-col gap-2">
+                        <label for="streat type" class="text-sm sm:text-base font-medium text-gray-700">Streat
+                            Type</label>
+                        <select id="streattype" name="streat type"
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="Streat 1">Street </option>
+                            <option value="Streat 2">Avenue </option>
+                            <option value="Streat 3">Road </option>
+                            <option value="Streat 3">Lane  </option>
+                        </select>
+                    </div>
+
+                    <!-- streat direction -->
+                    <div class="flex flex-col gap-2">
+                        <label for="streat type" class="text-sm sm:text-base font-medium text-gray-700">Streat
+                            Direction</label>
+                        <select id="streattype" name="streat type"
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="Streat 1">Cardinal Directions</option>
+                            <option value="Streat 2">Intermediate Directions</option>
+                            <option value="Streat 3">Distance</option>
+                            <option value="Streat 3">Road/Street Names</option>
+                        </select>
+                    </div>
+
+                    <!-- unity type -->
+                    <div class="flex flex-col gap-2">
+                        <label for="streat type" class="text-sm sm:text-base font-medium text-gray-700">Unity
+                            Type</label>
+                        <select id="streattype" name="streat type"
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="Streat 1">Line Geometry</option>
+                            <option value="Streat 2">Coordinates</option>
+                            <option value="Streat 3">Topological Information</option>
+                            <option value="Streat 3">Postal Code/Zip Code</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- unit no section  -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+                    <div class="flex flex-col gap-2">
+                        <label for="next-of-kin" class="text-sm sm:text-base font-medium text-gray-700">Unit No</label>
+                        <input type="text" id="Unit no" name="unit no"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="kin-relationship"
+                            class="text-sm sm:text-base font-medium text-gray-700">City</label>
+                        <input type="text" id="city" name="city"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="streat type" class="text-sm sm:text-base font-medium text-gray-700">Province</label>
+                        <select id="Province" name="Province"
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Sindh">Sindh</option>
+                            <option value="Blochistan">Blochistan</option>
+                            <option value="Khyber">Khyber Pakhtunkhwa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- postal-code sec -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+                    <div class="flex flex-col gap-2">
+                        <label for="postal-code" class="text-sm sm:text-base font-medium text-gray-700">Postal
+                            Code</label>
+                        <input type="text" id="postal-code" name="postal-code"
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        <!-- <span class="text-xs text-red-500 mt-1">This field is mandatory</span> -->
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="Consent to use Private information"
+                            class="text-sm sm:text-base font-medium text-gray-700">Consent to use Private
+                            information</label>
+                        <select id="Consent to use Private information" name="Consent to use Private information"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="driver-license">Driver's License</option>
+                            <option value="passport">Passport</option>
+                            <option value="health-card">Health Card</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- second-sec-start  -->
+
+                <!-- politically-exposed-person-head -->
+                <div class="flex items-center gap-2 m-4 my-10">
+                    <h1 class="font-bold ">Politically Exposed</h1>
+                    <div class="flex-grow h-[2px] bg-gray-300 "></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+                    <!-- politically-exposed-person-field -->
+                    <div class="flex flex-col gap-2">
+                        <label for="Consent to use Private information"
+                            class="text-sm sm:text-base font-medium text-gray-700">Is Politically Exposed Person</label>
+                        <select id="Consent to use Private information" name="Consent to use Private information"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="driver-license">Yes</option>
+                            <option value="passport">No</option>
+                        </select>
+                    </div>
+                    <!-- choice: yes-field -->
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm sm:text-base font-medium text-gray-700">If Yes:</label>
+                        <div class="flex items-center gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="canadian-resident" value="yes"
+                                    class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                <span class="text-sm sm:text-base text-gray-700">Yes</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- name-field -->
+                    <div class="flex flex-col gap-2">
+                        <label for="middle-name" class="text-sm sm:text-base font-medium text-gray-700">
+                            Name</label>
+                        <input type="text" id="middle-name" name="first-name" placeholder=""
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                </div>
+
+                <!-- date of determination-sec -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+
+                    <!-- date of determination -->
+                    <div class="flex flex-col gap-2">
+                        <label for="date of determination" class="text-sm sm:text-base font-medium text-gray-700">Date
+                            of Determination</label>
+                        <input type="text" id="date of determination" name="date of determination"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                    <!-- Unit Type -->
+                    <div class="flex flex-col gap-2">
+                        <label for="unit-type" class="text-sm sm:text-base font-medium text-gray-700">Data account was
+                            Approved</label>
+                        <select id="unit-type" name="unit-type"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""> </option>
+                            <option value="apt">Personal Identification Data</option>
+                            <option value="suite">Verification Documents</option>
+                            <option value="unit">Biometric Data</option>
+                            <option value="floor">Financial Data</option>
+                            <option value="room">Service Specific Data</option>
+                            <option value="room">Contact Information</option>
+                        </select>
+                    </div>
+                    <!-- Unit Type -->
+                    <div class="flex flex-col gap-2">
+                        <label for="unit-type" class="text-sm sm:text-base font-medium text-gray-700">Politically
+                            Exposed Position</label>
+                        <select id="unit-type" name="unit-type"
+                            class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <option value=""></option>
+                            <option value="apt">Position Details</option>
+                            <option value="suite">PEP Category</option>
+                            <option value="unit">Scope of Influence</option>
+                            <option value="floor">Status Timeline</option>
+                            <option value="room">Source of Wealth</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PEFP Source of funds-sec -->
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+                    <!--PEFP Source of funds-sec -->
+                    <div class="flex flex-col gap-2">
+                        <label for="PEFP Source of funds-sec"
+                            class="text-sm sm:text-base font-medium text-gray-700">PEFP Source of
+                            funds-sec
+                        </label>
+                        <input type="text" id="PEFP Source of funds-sec" name="PEFP Source of funds-sec" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+
+                    <!-- Source of funds to be doposited to the account -->
+                    <div class="flex flex-col gap-2">
+                        <label for="Source of funds to be doposited to the account"
+                            class="text-sm sm:text-base font-medium text-gray-700">Source of funds
+                            to be doposited to the account
+                        </label>
+                        <input type="text" id="Source of funds to be doposited to the account"
+                            name="Source of funds to be doposited to the account" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                    <!-- Name of the seniour manager who approved the account  -->
+                    <div class="flex flex-col gap-2">
+                        <label for="Name of the seniour manager who approved the account"
+                            class="text-sm sm:text-base font-medium text-gray-700">Name of the
+                            seniour manager who approved the account
+                        </label>
+                        <input type="text" id="Name of the seniour manager who approved the account"
+                            name="Name of the seniour manager who approved the account" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                </div>
+
+                <!-- source of funds-sec  -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 m-4">
+
+                    <!-- Source of funds used by the initiator for the transaction  -->
+                    <div class="flex flex-col gap-2">
+                        <label for="Name of the seniour manager who approved the account"
+                            class="text-sm sm:text-base font-medium text-gray-700">
+                            Source of funds used by the initiator for the transaction
+                        </label>
+                        <input type="text" id="Source of funds used by the initiator for the transaction"
+                            name="Source of funds used by the initiator for the transaction" placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+
+                    <!-- Intended Use of Each Account   -->
+                    <div class="flex flex-col gap-2">
+                        <label for="Name of the seniour manager who approved the account"
+                            class="text-sm sm:text-base font-medium text-gray-700">
+                            Intended Use of Each Account
+                        </label>
+                        <input type="text" id="Intended Use of Each Account" name="Intended Use of Each Account"
+                            placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+
+                    <!-- Politically-Exposed Relationship -->
+                    <div class="flex flex-col gap-2">
+                        <label for="Name of the seniour manager who approved the account"
+                            class="text-sm sm:text-base font-medium text-gray-700">
+                            Politically-Exposed Relationship
+                        </label>
+                        <input type="text" id="Politically-Exposed Relationship" name="Politically-Exposed Relationship"
+                            placeholder=""
+                            class="w-full border border-gray-300  rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                    </div>
+                </div>
+                <div class="flex-grow h-[2px] bg-gray-300 "></div>
+                <div class="sm:m-5 flex justify-end items-end gap-2">
+                    <a href="javascript:void(0)"
+                        class="bg-[#314BA0] hover:bg-[#2845A4] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 min-w-[100px] flex items-center gap-2 justify-center">
+                        Print Form
+                    </a>
+                    <a href=""
+                        class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                        Back
+                    </a>
+                    <a href=""
+                        class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                        Next
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- apply functionalities -->
+        <script>
+
+            function tooglemenu(menuId) {
+                const menuIds = [
+                    "profile-type-menu",
+                    "compliance-type-menu",
+                    "product-type-menu",
+                ];
+                menuIds.forEach(id => {
+                    if (id === menuId) {
+                        document.getElementById(id).classList.toggle("hidden");
+                    } else {
+                        document.getElementById(id).classList.add("hidden");
+                    }
+                });
+            }
+            // function profilmanu() {
+            //     document.getElementById("profile-type-menu").classList.toggle("hidden");
+            // }
+            // function compliancemenu() {
+            //     document.getElementById("compliance-type-menu").classList.toggle("hidden");
+            // }
+            // function productmenu() {
+            //     document.getElementById("product-type-menu").classList.toggle("hidden");
+            // }
+        </script>
+</body>
+
+</html>

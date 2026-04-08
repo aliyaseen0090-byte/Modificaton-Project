@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIF Search - Account Opening / Overdraft - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Title Section -->
+        <div class="mb-4 sm:mb-6">
+            <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">CIF Search</h1>
+        </div>
+
+        <!-- Search Criteria Section -->
+        <section aria-label="Search criteria" class="pt-2 pb-2 mb-4 sm:mb-6">
+            
+            <div class="flex flex-col lg:flex-row gap-4 lg:gap-6">
+                <!-- Search Form -->
+                <div class="flex-1">
+                    <form id="searchForm" class="space-y-4" aria-label="CIF search form">
+                        <!-- Search By Dropdown -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <label for="searchBy" class="text-sm sm:text-base font-medium text-gray-700 min-w-[310px]">
+                                Search By:
+                            </label>
+                            <select 
+                                id="searchBy"
+                                name="searchBy"
+                                aria-label="Search by"
+                                class="flex-1 sm:min-w-[200px] border border-gray-300 rounded px-3 py-2 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="cif" selected>CIF Number</option>
+                                <option value="name">Name</option>
+                                <option value="personalId">Personal ID</option>
+                            </select>
+                        </div>
+
+                        <!-- CIF Number Input -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                            <label for="cifNumber" class="text-sm sm:text-base font-medium text-gray-700 min-w-[310px]">
+                                CIF Number: <span class="text-red-500" aria-label="Required field">*</span>
+                            </label>
+                            <input 
+                                type="text"
+                                id="cifNumber"
+                                name="cifNumber"
+                                aria-label="CIF Number"
+                                aria-required="true"
+                                class="flex-1 sm:min-w-[200px] border border-gray-300 rounded px-3 py-2 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Search Button -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-2 sm:gap-4 pt-2">
+                            <button 
+                                type="submit"
+                                id="startSearchButton"
+                                class="bg-[#137b6d] hover:bg-[#0f5d52] text-white px-6 py-2 rounded-md text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#137b6d] h-[38px]"
+                                disabled>
+                                Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Information Box -->
+                <div class="lg:w-1/2">
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section aria-label="Search results" class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <h2 class="text-base sm:text-[18px] font-bold text-gray-800 p-4 sm:p-6 pb-3 sm:pb-4 border-b border-gray-200">
+                Search Results
+            </h2>
+            
+            <!-- Table -->
+            <div class="overflow-x-auto" role="region" aria-label="CIF search results table">
+                <table class="w-full min-w-[800px]" role="table" aria-label="CIF search results">
+                    <caption class="sr-only">Table displaying CIF search results with first name, last name, CIF number, personal ID, and branch name</caption>
+                    <thead>
+                        <tr class="border-b border-gray-200 bg-[#137b6d]">
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">First Name</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Last Name</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">CIF Number</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Personal ID</th>
+                            <th scope="col" class="text-left py-3 px-4 sm:px-6 font-medium text-white text-sm">Branch Name</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cifTableBody">
+                        <!-- Table rows will be dynamically generated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Message and Pagination -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 sm:p-6 pt-4 border-t border-gray-200">
+                <!-- Message -->
+                <div class="text-sm text-gray-600" id="searchMessage" role="status" aria-live="polite">
+                    <!-- Search message will be displayed here -->
+                </div>
+                
+                <!-- Per Page and Pagination -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <!-- Per Page Dropdown -->
+                    <div class="flex items-center gap-2">
+                        <label for="perPageSelect" class="text-sm text-gray-700 font-medium">
+                            Records per page:
+                        </label>
+                        <select 
+                            id="perPageSelect"
+                            name="perPage"
+                            aria-label="Records per page"
+                            class="border border-gray-300 rounded px-3 py-1.5 h-[38px] text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[80px]">
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div id="paginationContainer" class="flex items-center gap-2" role="navigation" aria-label="Table pagination">
+                        <!-- Pagination buttons will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                <img src="../../../images/Prolender-logo-grey-green.png" alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+    <script>
+        // CIF Search data
+        const cifData = [
+            {
+                firstName: "Jason",
+                lastName: "Hill",
+                cif: "43920",
+                personalId: "DL-123456",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "Macy",
+                lastName: "Smith",
+                cif: "43921",
+                personalId: "DL-123457",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "John",
+                lastName: "Doe",
+                cif: "43922",
+                personalId: "DL-123458",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Sarah",
+                lastName: "Johnson",
+                cif: "43923",
+                personalId: "DL-123459",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "Michael",
+                lastName: "Brown",
+                cif: "43924",
+                personalId: "DL-123460",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Emily",
+                lastName: "Davis",
+                cif: "43925",
+                personalId: "DL-123461",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "David",
+                lastName: "Wilson",
+                cif: "43926",
+                personalId: "DL-123462",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Lisa",
+                lastName: "Anderson",
+                cif: "43927",
+                personalId: "DL-123463",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "Robert",
+                lastName: "Taylor",
+                cif: "43928",
+                personalId: "DL-123464",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Jennifer",
+                lastName: "Martinez",
+                cif: "43929",
+                personalId: "DL-123465",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "William",
+                lastName: "Thomas",
+                cif: "43930",
+                personalId: "DL-123466",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Patricia",
+                lastName: "Jackson",
+                cif: "43931",
+                personalId: "DL-123467",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "Christopher",
+                lastName: "White",
+                cif: "43932",
+                personalId: "DL-123468",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Amanda",
+                lastName: "Harris",
+                cif: "43933",
+                personalId: "DL-123469",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "Daniel",
+                lastName: "Martin",
+                cif: "43934",
+                personalId: "DL-123470",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Jessica",
+                lastName: "Thompson",
+                cif: "43935",
+                personalId: "DL-123471",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "Matthew",
+                lastName: "Garcia",
+                cif: "43936",
+                personalId: "DL-123472",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Ashley",
+                lastName: "Martinez",
+                cif: "43937",
+                personalId: "DL-123473",
+                branchName: "Northern Branch"
+            },
+            {
+                firstName: "James",
+                lastName: "Robinson",
+                cif: "43938",
+                personalId: "DL-123474",
+                branchName: "Main Branch"
+            },
+            {
+                firstName: "Nicole",
+                lastName: "Clark",
+                cif: "43939",
+                personalId: "DL-123475",
+                branchName: "Northern Branch"
+            }
+        ];
+
+        // CIF Search page functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchForm = document.getElementById('searchForm');
+            const cifTableBody = document.getElementById('cifTableBody');
+            const searchMessage = document.getElementById('searchMessage');
+            const startSearchButton = document.getElementById('startSearchButton');
+            const cifNumberInput = document.getElementById('cifNumber');
+            const perPageSelect = document.getElementById('perPageSelect');
+            const paginationContainer = document.getElementById('paginationContainer');
+            const searchBySelect = document.getElementById('searchBy');
+
+            let currentPage = 1;
+            let recordsPerPage = 10;
+            let filteredData = [];
+
+            // Enable/disable Start Search button based on cifNumber input
+            function toggleSearchButton() {
+                if (startSearchButton && cifNumberInput) {
+                    const cifValue = cifNumberInput.value.trim();
+                    startSearchButton.disabled = !cifValue;
+                }
+            }
+
+            // Add event listener to cifNumber input field
+            if (cifNumberInput) {
+                cifNumberInput.addEventListener('input', toggleSearchButton);
+                cifNumberInput.addEventListener('keyup', toggleSearchButton);
+                cifNumberInput.addEventListener('paste', () => {
+                    setTimeout(toggleSearchButton, 10);
+                });
+            }
+
+            // Initialize button state
+            toggleSearchButton();
+
+            // Function to match search term (supports wildcard *)
+            function matchSearch(searchTerm, value) {
+                if (!searchTerm) return false;
+                
+                const searchLower = searchTerm.toLowerCase();
+                const valueLower = value.toLowerCase();
+
+                if (searchLower.endsWith('*')) {
+                    const prefix = searchLower.slice(0, -1);
+                    return valueLower.startsWith(prefix);
+                }
+
+                return valueLower.includes(searchLower);
+            }
+
+            // Function to update pagination
+            function updatePagination(totalRecords) {
+                if (!paginationContainer) return;
+                
+                const totalPages = Math.ceil(totalRecords / recordsPerPage);
+                paginationContainer.innerHTML = '';
+
+                if (totalPages === 0) return;
+
+                // Previous button (left arrow) - only show if not on first page
+                if (currentPage > 1) {
+                    const prevBtn = document.createElement('button');
+                    prevBtn.className = 'w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                    prevBtn.setAttribute('aria-label', 'Go to previous page');
+                    prevBtn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    `;
+                    prevBtn.addEventListener('click', () => {
+                        if (currentPage > 1) {
+                            currentPage--;
+                            renderTable(filteredData);
+                        }
+                    });
+                    paginationContainer.appendChild(prevBtn);
+                }
+
+                // Page number buttons
+                let startPage = Math.max(1, currentPage - 1);
+                let endPage = Math.min(totalPages, currentPage + 1);
+
+                if (endPage - startPage < 2) {
+                    if (startPage === 1 && totalPages >= 3) {
+                        endPage = Math.min(3, totalPages);
+                    } else if (endPage === totalPages && totalPages >= 3) {
+                        startPage = Math.max(1, totalPages - 2);
+                    }
+                }
+
+                for (let i = startPage; i <= endPage; i++) {
+                    if (i === currentPage) {
+                        const activeBtn = document.createElement('button');
+                        activeBtn.className = 'w-8 h-8 rounded-full bg-[#137b6d] text-white text-sm font-medium hover:bg-[#0f5d52] transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                        activeBtn.setAttribute('aria-label', `Page ${i}`);
+                        activeBtn.setAttribute('aria-current', 'page');
+                        activeBtn.textContent = i;
+                        activeBtn.addEventListener('click', () => {
+                            currentPage = i;
+                            renderTable(filteredData);
+                        });
+                        paginationContainer.appendChild(activeBtn);
+                    } else {
+                        const inactiveBtn = document.createElement('button');
+                        inactiveBtn.className = 'text-gray-700 text-sm font-medium hover:text-[#137b6d] transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 px-1';
+                        inactiveBtn.setAttribute('aria-label', `Go to page ${i}`);
+                        inactiveBtn.textContent = i;
+                        inactiveBtn.addEventListener('click', () => {
+                            currentPage = i;
+                            renderTable(filteredData);
+                        });
+                        paginationContainer.appendChild(inactiveBtn);
+                    }
+                }
+
+                // Next button (right arrow) - only show if not on last page
+                if (currentPage < totalPages) {
+                    const nextBtn = document.createElement('button');
+                    nextBtn.className = 'w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#137b6d] focus:ring-offset-2 flex items-center justify-center';
+                    nextBtn.setAttribute('aria-label', 'Go to next page');
+                    nextBtn.innerHTML = `
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    `;
+                    nextBtn.addEventListener('click', () => {
+                        if (currentPage < totalPages) {
+                            currentPage++;
+                            renderTable(filteredData);
+                        }
+                    });
+                    paginationContainer.appendChild(nextBtn);
+                }
+            }
+
+            // Function to render table rows
+            function renderTable(data) {
+                if (!cifTableBody) return;
+
+                // Clear existing rows
+                cifTableBody.innerHTML = '';
+
+                if (data.length === 0) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.className = 'border-b border-gray-100';
+                    emptyRow.innerHTML = `
+                        <td colspan="5" class="py-8 px-4 sm:px-6 text-center text-sm text-gray-500">
+                            No records found matching your search criteria.
+                        </td>
+                    `;
+                    cifTableBody.appendChild(emptyRow);
+                    updatePagination(0);
+                    return;
+                }
+
+                // Calculate pagination
+                const startIndex = (currentPage - 1) * recordsPerPage;
+                const endIndex = startIndex + recordsPerPage;
+                const paginatedData = data.slice(startIndex, endIndex);
+
+                // Render data rows
+                paginatedData.forEach((member, index) => {
+                    const row = document.createElement('tr');
+                    row.className = 'table-row border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors';
+                    row.setAttribute('tabindex', '0');
+                    row.setAttribute('role', 'button');
+                    row.setAttribute('data-index', index);
+                    
+                    row.innerHTML = `
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${member.firstName}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${member.lastName}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${member.cif}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${member.personalId}</td>
+                        <td class="py-3 px-4 sm:px-6 text-sm text-gray-700">${member.branchName}</td>
+                    `;
+
+                    // Add click handler - redirect back to new-application.html with CIF number
+                    row.addEventListener('click', () => {
+                        // Pass CIF number back to parent window or redirect
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const returnUrl = urlParams.get('return') || 'new-application.html';
+                        window.location.href = `${returnUrl}?cif=${member.cif}`;
+                    });
+
+                    // Keyboard support
+                    row.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            row.click();
+                        }
+                    });
+
+                    cifTableBody.appendChild(row);
+                });
+
+                // Update pagination
+                updatePagination(data.length);
+                
+                // Update search message
+                if (searchMessage) {
+                    if (data.length === 0) {
+                        searchMessage.textContent = 'No records found matching your search criteria.';
+                    } else if (data.length > 30) {
+                        searchMessage.textContent = 'Search produced more than 30 results, please change the criteria.';
+                    } else {
+                        const startIndex = (currentPage - 1) * recordsPerPage + 1;
+                        const endIndex = Math.min(currentPage * recordsPerPage, data.length);
+                        searchMessage.textContent = `Showing ${startIndex} to ${endIndex} of ${data.length} record(s).`;
+                    }
+                }
+            }
+
+            // Function to perform search
+            function performSearch() {
+                const cifNumber = document.getElementById('cifNumber').value.trim();
+                const searchBy = document.getElementById('searchBy').value;
+
+                if (!cifNumber) {
+                    const cifInput = document.getElementById('cifNumber');
+                    cifInput.focus();
+                    cifInput.classList.add('border-red-500');
+                    setTimeout(() => {
+                        cifInput.classList.remove('border-red-500');
+                    }, 3000);
+                    return;
+                }
+
+                // Filter data based on search type
+                filteredData = cifData.filter(member => {
+                    switch(searchBy) {
+                        case 'cif':
+                            return matchSearch(cifNumber, member.cif);
+                        case 'name':
+                            const fullName = `${member.firstName} ${member.lastName}`;
+                            return matchSearch(cifNumber, fullName) || 
+                                   matchSearch(cifNumber, member.firstName) || 
+                                   matchSearch(cifNumber, member.lastName);
+                        case 'personalId':
+                            return matchSearch(cifNumber, member.personalId);
+                        default:
+                            return matchSearch(cifNumber, member.cif);
+                    }
+                });
+
+                // Reset to first page when searching
+                currentPage = 1;
+
+                // Render filtered results
+                renderTable(filteredData);
+
+                // Announce search to screen readers
+                const srAnnouncements = document.getElementById('sr-announcements');
+                if (srAnnouncements) {
+                    srAnnouncements.textContent = `Search completed. Found ${filteredData.length} record(s) matching "${cifNumber}".`;
+                }
+            }
+
+            // Handle form submission
+            if (searchForm) {
+                searchForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    performSearch();
+                });
+            }
+
+            // Per page change handler
+            if (perPageSelect) {
+                perPageSelect.addEventListener('change', function() {
+                    recordsPerPage = parseInt(this.value);
+                    currentPage = 1;
+                    renderTable(filteredData);
+                });
+            }
+
+            // Check if CIF number is passed via URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const cifParam = urlParams.get('cif');
+            if (cifParam) {
+                cifNumberInput.value = cifParam;
+                toggleSearchButton();
+                performSearch();
+            } else {
+                // Initialize with empty table
+                renderTable([]);
+            }
+        });
+    </script>
+</body>
+</html>
+

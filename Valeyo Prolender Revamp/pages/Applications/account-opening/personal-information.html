@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information - Account Opening / Overdraft Process - covaleyo ProLender v.19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'nav-hover': '#137B6D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body class="bg-gray-50 h-screen font-sans flex flex-col overflow-hidden">
+    <!-- Header placeholder - will be loaded by load-account-opening-header.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+        <!-- Top Header Bar -->
+        <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold text-gray-800">New Application</h1>
+                <p class="text-sm sm:text-base text-gray-600 mt-1">Account Opening / Overdraft Process</p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-lg px-3 py-2 flex items-center gap-2 shadow-sm">
+                <img src="../../../images/status-icon.png" alt="Status Icon"  class="w-[18px] h-[18px]">
+                <span class="text-sm font-medium">
+                    <span class="text-gray-700">Status:</span>
+                    <span class="text-orange-600 ml-1">New Application</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Application Progress Indicator -->
+        <div class="mb-6 sm:mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center w-full max-w-[1200px] relative">
+                    <!-- Connecting Line -->
+                    <div class="absolute top-4 left-28 right-28 h-0.5 bg-gray-300 z-0"></div>
+                    <div class="absolute top-4 left-28 right-28 h-0.5 w-1/5 bg-[#137B6D] z-0"></div>
+                    
+                    <!-- Step 1: Application Details -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Application Details</span>
+                    </div>
+                    
+                    <!-- Step 2: Personal Information (Active) -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-[#137B6D] flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-[#137B6D] text-center">Personal Information</span>
+                    </div>
+                    
+                    <!-- Step 3: Approval -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Approval</span>
+                    </div>
+                    
+                    <!-- Step 4: Committal -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Committal</span>
+                    </div>
+                    
+                    <!-- Step 5: Print Application Forms -->
+                    <div class="flex flex-col items-center flex-1 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <div class="w-2 h-2 rounded-full bg-white"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700 text-center">Print Application Forms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-[15px] shadow-sm border border-gray-200">
+            <div class="border-b border-gray-200">
+                <div class="bg-[#137B6D] px-4 sm:px-6 py-3 rounded-t-[15px] flex items-center gap-2">
+                    <span class="text-[#137B6D] bg-white rounded-[4px] w-6 h-6 flex items-center justify-center">2</span>
+                    <h2 class="text-base sm:text-lg font-bold text-white"> Personal Information</h2>
+                </div>
+                <div class="p-4 sm:p-6 sm:pb-0">
+                    <!-- CIF # Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="cif-number" class="text-sm sm:text-base font-medium text-gray-700">CIF #:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="cif-number" name="cif-number" placeholder="Search CIF #" class="flex-1 border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-4 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2">
+                                    Search
+                                </button>
+                                <button type="button" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-4 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2">
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General Info Section Header -->
+                   
+                    <div class="px-4 sm:px-0 py-3 pb-4 flex items-center">
+                        <h2 class="text-base sm:text-lg font-bold text-gray-900">General Info</h2>
+                        <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                    </div>
+
+                    <!-- General Info Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- First Name -->
+                        <div class="flex flex-col gap-2">
+                            <label for="first-name" class="text-sm sm:text-base font-medium text-gray-700">First Name:</label>
+                            <input type="text" id="first-name" name="first-name" placeholder="Enter first name" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Middle Name/Initial -->
+                        <div class="flex flex-col gap-2">
+                            <label for="middle-name" class="text-sm sm:text-base font-medium text-gray-700">Middle Name/Initial:</label>
+                            <input type="text" id="middle-name" name="middle-name" placeholder="Enter middle name" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="flex flex-col gap-2">
+                            <label for="last-name" class="text-sm sm:text-base font-medium text-gray-700">Last Name:</label>
+                            <input type="text" id="last-name" name="last-name" placeholder="Enter last name" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Date of Birth Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700">Date of Birth:</label>
+                            <div class="flex gap-2">
+                                <select id="dob-day" name="dob-day" class="flex-1 border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                    <option value="20" selected>20</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <!-- Add more days -->
+                                </select>
+                                <select id="dob-month" name="dob-month" class="flex-1 border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                    <option value="february" selected>February</option>
+                                    <option value="january">January</option>
+                                    <option value="march">March</option>
+                                    <!-- Add more months -->
+                                </select>
+                                <select id="dob-year" name="dob-year" class="flex-1 border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                    <option value="2026" selected>2026</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <!-- Add more years -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="gender" class="text-sm sm:text-base font-medium text-gray-700">Gender:</label>
+                            <select id="gender" name="gender" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700">Tel No.:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="tel-prefix" name="tel-prefix" placeholder="XXXX" maxlength="4" class="flex-1 border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <input type="text" id="tel-number" name="tel-number" placeholder="XXX-XXXX" class="flex-1 border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <!-- Next of Kin and Kin Relationship -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="next-of-kin" class="text-sm sm:text-base font-medium text-gray-700">Next of Kin:</label>
+                            <input type="text" id="next-of-kin" name="next-of-kin" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="kin-relationship" class="text-sm sm:text-base font-medium text-gray-700">Kin Relationship:</label>
+                            <input type="text" id="kin-relationship" name="kin-relationship" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="sin" class="text-sm sm:text-base font-medium text-gray-700">SIN:</label>
+                            <input type="text" id="sin" name="sin" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    
+
+                    <!-- ID 2 Type and ID 2 No. -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="id2-type" class="text-sm sm:text-base font-medium text-gray-700">ID 2 Type:</label>
+                            <select id="id2-type" name="id2-type" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select ID Type</option>
+                                <option value="driver-license">Driver's License</option>
+                                <option value="passport">Passport</option>
+                                <option value="health-card">Health Card</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="id2-number" class="text-sm sm:text-base font-medium text-gray-700">ID 2 No.:</label>
+                            <input type="text" id="id2-number" name="id2-number" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            <!-- <span class="text-xs text-red-500 mt-1">This field is mandatory</span> -->
+                        </div>
+                    </div>
+
+                    <!-- ID 3 Type and ID 3 No. -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="id3-type" class="text-sm sm:text-base font-medium text-gray-700">ID 3 Type:</label>
+                            <select id="id3-type" name="id3-type" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select ID Type</option>
+                                <option value="driver-license">Driver's License</option>
+                                <option value="passport">Passport</option>
+                                <option value="health-card">Health Card</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="id3-number" class="text-sm sm:text-base font-medium text-gray-700">ID 3 No.:</label>
+                            <input type="text" id="id3-number" name="id3-number" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+
+
+                    <!-- Canadian Resident and Country of Origin -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700">Canadian Resident:</label>
+                            <div class="flex items-center gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="canadian-resident" value="yes" checked class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                    <span class="text-sm sm:text-base text-gray-700">Yes</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="canadian-resident" value="no" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D]">
+                                    <span class="text-sm sm:text-base text-gray-700">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="country-of-origin" class="text-sm sm:text-base font-medium text-gray-700">Country of Origin:</label>
+                            <input type="text" id="country-of-origin" name="country-of-origin" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Address Info Section Header -->
+                    
+                    <div class="px-4 sm:px-0 py-3 pb-4 flex items-center">
+                        <h2 class="text-base sm:text-lg font-bold text-gray-900">Address Info</h2>
+                        <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                    </div>
+
+                    <!-- Address Info Fields - Row 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Street No. -->
+                        <div class="flex flex-col gap-2">
+                            <label for="street-no" class="text-sm sm:text-base font-medium text-gray-700">Street No.:</label>
+                            <input type="text" id="street-no" name="street-no" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Street Name -->
+                        <div class="flex flex-col gap-2">
+                            <label for="street-name" class="text-sm sm:text-base font-medium text-gray-700">Street Name:</label>
+                            <input type="text" id="street-name" name="street-name" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Street Type -->
+                        <div class="flex flex-col gap-2">
+                            <label for="street-type" class="text-sm sm:text-base font-medium text-gray-700">Street Type:</label>
+                            <select id="street-type" name="street-type" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select street type</option>
+                                <option value="street">Street</option>
+                                <option value="avenue">Avenue</option>
+                                <option value="road">Road</option>
+                                <option value="drive">Drive</option>
+                                <option value="boulevard">Boulevard</option>
+                                <option value="lane">Lane</option>
+                                <option value="court">Court</option>
+                                <option value="crescent">Crescent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Address Info Fields - Row 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Street Direction -->
+                        <div class="flex flex-col gap-2">
+                            <label for="street-direction" class="text-sm sm:text-base font-medium text-gray-700">Street Direction:</label>
+                            <select id="street-direction" name="street-direction" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select ID Type</option>
+                                <option value="north">North</option>
+                                <option value="south">South</option>
+                                <option value="east">East</option>
+                                <option value="west">West</option>
+                                <option value="northeast">Northeast</option>
+                                <option value="northwest">Northwest</option>
+                                <option value="southeast">Southeast</option>
+                                <option value="southwest">Southwest</option>
+                            </select>
+                        </div>
+
+                        <!-- Unit Type -->
+                        <div class="flex flex-col gap-2">
+                            <label for="unit-type" class="text-sm sm:text-base font-medium text-gray-700">Unit Type:</label>
+                            <select id="unit-type" name="unit-type" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select unit type</option>
+                                <option value="apt">Apt</option>
+                                <option value="suite">Suite</option>
+                                <option value="unit">Unit</option>
+                                <option value="floor">Floor</option>
+                                <option value="room">Room</option>
+                            </select>
+                        </div>
+
+                        <!-- Unit No. -->
+                        <div class="flex flex-col gap-2">
+                            <label for="unit-no" class="text-sm sm:text-base font-medium text-gray-700">Unit No.:</label>
+                            <input type="text" id="unit-no" name="unit-no" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Address Info Fields - Row 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- City -->
+                        <div class="flex flex-col gap-2">
+                            <label for="city" class="text-sm sm:text-base font-medium text-gray-700">City:</label>
+                            <input type="text" id="city" name="city" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Province -->
+                        <div class="flex flex-col gap-2">
+                            <label for="province" class="text-sm sm:text-base font-medium text-gray-700">Province:</label>
+                            <select id="province" name="province" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select province</option>
+                                <option value="alberta">Alberta</option>
+                                <option value="british-columbia">British Columbia</option>
+                                <option value="manitoba">Manitoba</option>
+                                <option value="new-brunswick">New Brunswick</option>
+                                <option value="newfoundland">Newfoundland and Labrador</option>
+                                <option value="northwest-territories">Northwest Territories</option>
+                                <option value="nova-scotia">Nova Scotia</option>
+                                <option value="nunavut">Nunavut</option>
+                                <option value="ontario">Ontario</option>
+                                <option value="prince-edward-island">Prince Edward Island</option>
+                                <option value="quebec">Quebec</option>
+                                <option value="saskatchewan">Saskatchewan</option>
+                                <option value="yukon">Yukon</option>
+                            </select>
+                        </div>
+
+                        <!-- Postal Code -->
+                        <div class="flex flex-col gap-2">
+                            <label for="postal-code" class="text-sm sm:text-base font-medium text-gray-700">Postal Code:</label>
+                            <input type="text" id="postal-code" name="postal-code" class="w-full border border-gray-300 border-l-red-500 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Address Info Fields - Row 4 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Country -->
+                        <div class="flex flex-col gap-2">
+                            <label for="country" class="text-sm sm:text-base font-medium text-gray-700">Country:</label>
+                            <select id="country" name="country" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select country</option>
+                                <option value="canada" selected>Canada</option>
+                                <option value="usa">United States</option>
+                                <option value="mexico">Mexico</option>
+                                <!-- Add more countries as needed -->
+                            </select>
+                        </div>
+
+                        <!-- Add'l Info. -->
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label for="additional-info" class="text-sm sm:text-base font-medium text-gray-700">Add'l Info.:</label>
+                            <textarea id="additional-info" name="additional-info" rows="3" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base resize-y"></textarea>
+                        </div>
+                    </div>
+
+                     
+                    <!-- Employment Info Section Header -->
+                    
+                    <div class="px-4 sm:px-0 py-3 pb-4 flex items-center">
+                        <h2 class="text-base sm:text-lg font-bold text-gray-900">Employment Info</h2>
+                        <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                    </div>
+
+                    <!-- Employment Info Fields - Row 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Column 1: Employer -->
+                        <div class="flex flex-col gap-2">
+                            <label for="employer" class="text-sm sm:text-base font-medium text-gray-700">Employer:</label>
+                            <input type="text" id="employer" name="employer" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 2: Gross Annual Empl. Income -->
+                        <div class="flex flex-col gap-2">
+                            <label for="gross-annual-income" class="text-sm sm:text-base font-medium text-gray-700">Gross Annual Empl. Income:</label>
+                            <select id="gross-annual-income" name="gross-annual-income" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select province</option>
+                                <option value="0-25000">$0 - $25,000</option>
+                                <option value="25001-50000">$25,001 - $50,000</option>
+                                <option value="50001-75000">$50,001 - $75,000</option>
+                                <option value="75001-100000">$75,001 - $100,000</option>
+                                <option value="100001-150000">$100,001 - $150,000</option>
+                                <option value="150001+">$150,001+</option>
+                            </select>
+                        </div>
+
+                        <!-- Column 3: Length of Employment -->
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700">Length of Employment:</label>
+                            <div class="flex gap-2">
+                                <select id="employment-years" name="employment-years" class="flex-1 border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                    <option value="0" selected>0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="10+">10+</option>
+                                </select>
+                                <input type="text" id="employment-months" name="employment-months" placeholder="Mths." class="flex-1 border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employment Info Fields - Row 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Column 1: Position -->
+                        <div class="flex flex-col gap-2">
+                            <label for="position" class="text-sm sm:text-base font-medium text-gray-700">Position:</label>
+                            <input type="text" id="position" name="position" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 2: Emp. Street No. -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-street-no" class="text-sm sm:text-base font-medium text-gray-700">Emp. Street No.:</label>
+                            <input type="text" id="emp-street-no" name="emp-street-no" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 3: Street Name -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-street-name" class="text-sm sm:text-base font-medium text-gray-700">Street Name:</label>
+                            <input type="text" id="emp-street-name" name="emp-street-name" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Employment Info Fields - Row 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Column 1: Street Type -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-street-type" class="text-sm sm:text-base font-medium text-gray-700">Street Type:</label>
+                            <input type="text" id="emp-street-type" name="emp-street-type" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 2: Street Direction -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-street-direction" class="text-sm sm:text-base font-medium text-gray-700">Street Direction:</label>
+                            <input type="text" id="emp-street-direction" name="emp-street-direction" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 3: Unit Type -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-unit-type" class="text-sm sm:text-base font-medium text-gray-700">Unit Type:</label>
+                            <input type="text" id="emp-unit-type" name="emp-unit-type" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Employment Info Fields - Row 4 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Column 1: Unit No. -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-unit-no" class="text-sm sm:text-base font-medium text-gray-700">Unit No.:</label>
+                            <input type="text" id="emp-unit-no" name="emp-unit-no" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 2: City -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-city" class="text-sm sm:text-base font-medium text-gray-700">City:</label>
+                            <input type="text" id="emp-city" name="emp-city" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 3: Province -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-province" class="text-sm sm:text-base font-medium text-gray-700">Province:</label>
+                            <select id="emp-province" name="emp-province" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select province</option>
+                                <option value="alberta">Alberta</option>
+                                <option value="british-columbia">British Columbia</option>
+                                <option value="manitoba">Manitoba</option>
+                                <option value="new-brunswick">New Brunswick</option>
+                                <option value="newfoundland">Newfoundland and Labrador</option>
+                                <option value="northwest-territories">Northwest Territories</option>
+                                <option value="nova-scotia">Nova Scotia</option>
+                                <option value="nunavut">Nunavut</option>
+                                <option value="ontario">Ontario</option>
+                                <option value="prince-edward-island">Prince Edward Island</option>
+                                <option value="quebec">Quebec</option>
+                                <option value="saskatchewan">Saskatchewan</option>
+                                <option value="yukon">Yukon</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Employment Info Fields - Row 5 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <!-- Column 1: Postal Code -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-postal-code" class="text-sm sm:text-base font-medium text-gray-700">Postal Code:</label>
+                            <input type="text" id="emp-postal-code" name="emp-postal-code" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Column 2: Country -->
+                        <div class="flex flex-col gap-2">
+                            <label for="emp-country" class="text-sm sm:text-base font-medium text-gray-700">Country:</label>
+                            <select id="emp-country" name="emp-country" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="canada" selected>Canada</option>
+                                <option value="usa">United States</option>
+                                <option value="mexico">Mexico</option>
+                                <!-- Add more countries as needed -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Add'l Info. Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2 md:col-span-3">
+                            <label for="emp-additional-info" class="text-sm sm:text-base font-medium text-gray-700">Add'l Info.:</label>
+                            <textarea id="emp-additional-info" name="emp-additional-info" rows="3" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base resize-y"></textarea>
+                        </div>
+                    </div>
+
+
+                     
+                    <!-- Income Info Section Header -->
+                    <div class="px-4 sm:px-0 py-3 pb-4 flex items-center">
+                        <h2 class="text-base sm:text-lg font-bold text-[#137B6D]">Income Info</h2>
+                        <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                    </div>
+
+                    <!-- Income Info Fields - Row 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="other-income-source-1" class="text-sm sm:text-base font-medium text-gray-700">Other Income Source:</label>
+                            <select id="other-income-source-1" name="other-income-source-1" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select Source</option>
+                                <option value="investment">Investment</option>
+                                <option value="rental">Rental Income</option>
+                                <option value="pension">Pension</option>
+                                <option value="social-security">Social Security</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="gross-annual-amount-1" class="text-sm sm:text-base font-medium text-gray-700">Gross Annual Amount:</label>
+                            <input type="text" id="gross-annual-amount-1" name="gross-annual-amount-1" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Income Info Fields - Row 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="other-income-source-2" class="text-sm sm:text-base font-medium text-gray-700">Other Income Source:</label>
+                            <select id="other-income-source-2" name="other-income-source-2" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select Source</option>
+                                <option value="investment">Investment</option>
+                                <option value="rental">Rental Income</option>
+                                <option value="pension">Pension</option>
+                                <option value="social-security">Social Security</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="gross-annual-amount-2" class="text-sm sm:text-base font-medium text-gray-700">Gross Annual Amount:</label>
+                            <input type="text" id="gross-annual-amount-2" name="gross-annual-amount-2" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Income Info Fields - Row 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="other-income-source-3" class="text-sm sm:text-base font-medium text-gray-700">Other Income Source:</label>
+                            <select id="other-income-source-3" name="other-income-source-3" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select Source</option>
+                                <option value="investment">Investment</option>
+                                <option value="rental">Rental Income</option>
+                                <option value="pension">Pension</option>
+                                <option value="social-security">Social Security</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="gross-annual-amount-3" class="text-sm sm:text-base font-medium text-gray-700">Gross Annual Amount:</label>
+                            <input type="text" id="gross-annual-amount-3" name="gross-annual-amount-3" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- General Info Section Header -->
+                    <div class="px-4 sm:px-0 py-3 pb-4 flex items-center mt-6">
+                        <h2 class="text-base sm:text-lg font-bold text-[#137B6D]">General Info</h2>
+                        <div class="flex-1 h-px bg-gray-300 ml-4"></div>
+                    </div>
+
+                    <!-- General Info Fields - Row 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="census-code" class="text-sm sm:text-base font-medium text-gray-700">Census Code:</label>
+                            <select id="census-code" name="census-code" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="individual" selected>Individual</option>
+                                <option value="joint">Joint</option>
+                                <option value="business">Business</option>
+                                <option value="trust">Trust</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm sm:text-base font-medium text-gray-700">Is a Politically Exposed Person?</label>
+                            <div class="flex items-center gap-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="politically-exposed-person" class="w-4 h-4 text-[#137B6D] focus:ring-[#137B6D] rounded">
+                                    <span class="text-sm sm:text-base text-gray-700">Share</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="politically-exposed-position" class="text-sm sm:text-base font-medium text-gray-700">Politically Exposed Position:</label>
+                            <select id="politically-exposed-position" name="politically-exposed-position" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="">Select position</option>
+                                <option value="head-of-government-agency" selected>Head of government agency</option>
+                                <option value="senior-politician">Senior Politician</option>
+                                <option value="judge">Judge</option>
+                                <option value="senior-executive">Senior Executive</option>
+                                <option value="military-officer">Military Officer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- General Info Fields - Row 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-x-6 mb-4">
+                        
+                        <div class="flex flex-col gap-2">
+                            <label for="consent-private-info" class="text-sm sm:text-base font-medium text-gray-700">Consent to use Private Information:</label>
+                            <select id="consent-private-info" name="consent-private-info" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="yes" selected>Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="politically-exposed-relationship" class="text-sm sm:text-base font-medium text-gray-700">Politically Exposed Relationship:</label>
+                            <select id="politically-exposed-relationship" name="politically-exposed-relationship" class="w-full border border-gray-300 rounded px-3 h-[38px] text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                                <option value="self" selected>Self</option>
+                                <option value="family-member">Family Member</option>
+                                <option value="close-associate">Close Associate</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Navigation Buttons -->
+            <div class="sm:m-5 flex justify-end items-end gap-2">
+                <a href="javascript:void(0)" class="bg-[#314BA0] hover:bg-[#2845A4] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 min-w-[100px] flex items-center gap-2 justify-center">
+                    Print Form
+                </a>
+                <a href="account-opening.html" class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 min-w-[100px] flex items-center gap-2 justify-center">
+                    Cancel
+                </a>
+                <a href="new-application.html" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back
+                </a>
+                <a href="approval.html" class="bg-[#137B6D] hover:bg-[#0f5d52] text-white px-6 py-2 rounded text-sm sm:text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#137B6D] focus:ring-offset-2 flex items-center gap-2 min-w-[100px]">
+                    Next
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Screen reader announcements -->
+        <div id="sr-announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer role="contentinfo" class="bg-white border-t border-gray-200 px-3 sm:px-6 py-1 flex-shrink-0 shadow-[0_-1px_5px_rgba(0,0,0,0.15)] sticky bottom-0 z-10">
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-gray-700 font-medium" aria-live="polite" id="member-status">No Member Selected</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold" aria-label="ProLender">
+                 <img src="../../../images/Prolender-logo-grey-green.png"  alt="ProLender" class="h-8 sm:h-auto max-w-[100px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load account opening header component (must be before script.js) -->
+    <script src="../../../components/load-account-opening-header.js"></script>
+    <script src="../../../assets/js/script.js"></script>
+</body>
+</html>
+
